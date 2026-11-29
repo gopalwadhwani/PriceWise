@@ -55,11 +55,11 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60">
+    <article className="product-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/50 animate-fade-up">
       {/* Product Image */}
-      <div className="relative flex h-52 items-center justify-center bg-slate-50 p-5">
+      <div className="relative flex h-52 items-center justify-center bg-slate-50/70 p-5 overflow-hidden">
         {product.discount > 0 && (
-          <span className="absolute left-3 top-3 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+          <span className="absolute left-3 top-3 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 shadow-xs">
             {product.discount}% OFF
           </span>
         )}
@@ -85,7 +85,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <img
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-contain mix-blend-multiply transition duration-300 group-hover:scale-105"
+          className="product-card-img h-full w-full object-contain mix-blend-multiply"
           loading="lazy"
         />
       </div>

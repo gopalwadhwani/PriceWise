@@ -1,0 +1,220 @@
+{
+  "products": {
+    "p1": {
+      "id": "p1",
+      "title": "Nova X5 Smartphone",
+      "brand": "Nova",
+      "model": "X5",
+      "variant": "8GB/128GB",
+      "offers": [
+        {
+          "marketplace": "MegaMart",
+          "price": 18999,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T15:30:51.429522+00:00"
+        },
+        {
+          "marketplace": "QuickKart",
+          "price": 18499,
+          "shipping": 99,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T12:30:51.429558+00:00"
+        },
+        {
+          "marketplace": "ValueBazaar",
+          "price": 17999,
+          "shipping": null,
+          "in_stock": false,
+          "url": "#",
+          "checked_at": "2026-11-18T09:30:51.429566+00:00"
+        }
+      ]
+    },
+    "p2": {
+      "id": "p2",
+      "title": "Nova X5 Smartphone",
+      "brand": "Nova",
+      "model": "X5",
+      "variant": "8GB/256GB",
+      "offers": [
+        {
+          "marketplace": "MegaMart",
+          "price": 21999,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T14:30:51.429572+00:00"
+        },
+        {
+          "marketplace": "QuickKart",
+          "price": 22499,
+          "shipping": null,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T11:30:51.429577+00:00"
+        }
+      ]
+    },
+    "p3": {
+      "id": "p3",
+      "title": "Aero Buds Pro Earbuds",
+      "brand": "Aero",
+      "model": "Buds Pro",
+      "variant": "Black",
+      "offers": [
+        {
+          "marketplace": "MegaMart",
+          "price": 2499,
+          "shipping": 49,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T16:30:51.429581+00:00"
+        },
+        {
+          "marketplace": "ValueBazaar",
+          "price": 2299,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T13:30:51.429586+00:00"
+        }
+      ]
+    },
+    "p4": {
+      "id": "p4",
+      "title": "Zenith 15 Laptop",
+      "brand": "Zenith",
+      "model": "Z15",
+      "variant": "16GB/512GB",
+      "offers": [
+        {
+          "marketplace": "QuickKart",
+          "price": 52999,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T09:30:51.429591+00:00"
+        },
+        {
+          "marketplace": "MegaMart",
+          "price": 54499,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-11-21T08:30:51.429595+00:00"
+        }
+      ]
+    }
+  },
+  "history": {
+    "p1": [
+      {
+        "timestamp": "2026-11-07T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 19948.95,
+        "shipping": 0,
+        "total": 19948.95
+      },
+      {
+        "timestamp": "2026-11-14T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 19378.98,
+        "shipping": 0,
+        "total": 19378.98
+      },
+      {
+        "timestamp": "2026-11-21T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 18999,
+        "shipping": 0,
+        "total": 18999
+      },
+      {
+        "timestamp": "2026-11-21T17:45:19.274413+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      },
+      {
+        "timestamp": "2026-11-21T17:52:45.421008+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      }
+    ],
+    "p2": [
+      {
+        "timestamp": "2026-11-07T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 23098.95,
+        "shipping": 0,
+        "total": 23098.95
+      },
+      {
+        "timestamp": "2026-11-14T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 22438.98,
+        "shipping": 0,
+        "total": 22438.98
+      },
+      {
+        "timestamp": "2026-11-21T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 21999,
+        "shipping": 0,
+        "total": 21999
+      }
+    ],
+    "p3": [
+      {
+        "timestamp": "2026-11-07T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 2623.9500000000003,
+        "shipping": 49,
+        "total": 2672.9500000000003
+      },
+      {
+        "timestamp": "2026-11-14T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 2548.98,
+        "shipping": 49,
+        "total": 2597.98
+      },
+      {
+        "timestamp": "2026-11-21T17:30:51.430327+00:00",
+        "marketplace": "MegaMart",
+        "price": 2499,
+        "shipping": 49,
+        "total": 2548
+      }
+    ],
+    "p4": [
+      {
+        "timestamp": "2026-11-07T17:30:51.430327+00:00",
+        "marketplace": "QuickKart",
+        "price": 55648.950000000004,
+        "shipping": 0,
+        "total": 55648.950000000004
+      },
+      {
+        "timestamp": "2026-11-14T17:30:51.430327+00:00",
+        "marketplace": "QuickKart",
+        "price": 54058.98,
+        "shipping": 0,
+        "total": 54058.98
+      },
+      {
+        "timestamp": "2026-11-21T17:30:51.430327+00:00",
+        "marketplace": "QuickKart",
+        "price": 52999,
+        "shipping": 0,
+        "total": 52999
+      }
+    ]
+  }
+}
