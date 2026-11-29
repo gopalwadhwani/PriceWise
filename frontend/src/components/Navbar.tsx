@@ -1,5 +1,5 @@
 
-import { ArrowUpRight, Menu, X, Heart } from "lucide-react";
+import { Menu, X, Heart } from "lucide-react";
 import { useState, useEffect } from "react";
 import WishlistDrawer from "./WishlistDrawer";
 
