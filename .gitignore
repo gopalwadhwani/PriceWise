@@ -1,0 +1,49 @@
+# Python virtual environments & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+backend/env/
+.venv/
+env/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node & Frontend dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.tmp/
+.oxlint-cache
+
+# Environment variables & secrets (CRITICAL: NEVER COMMIT)
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Firebase & Cloud Credentials (CRITICAL: NEVER COMMIT)
+*firebase_credentials*.json
+*service-account*.json
+*.pem
+*.key
+backend/firebase_credentials.json
+
+# Local database & temp dumps
+backend/local_db.json
+backend/local_db_backup.json
+
+# IDE & Operating System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
