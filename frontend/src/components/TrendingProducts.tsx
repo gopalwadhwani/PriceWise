@@ -1,7 +1,12 @@
 import { useEffect, useState, useMemo } from "react";
-import { TrendingDown, Sparkles, ArrowUpDown, Filter } from "lucide-react";
+import { TrendingDown, Sparkles, ArrowUpDown, Filter, LoaderCircle } from "lucide-react";
 import ProductCard from "./ProductCard";
-import { fetchProducts, type Product } from "../data/products";
+import {
+  fetchProductsPage,
+  searchProductsProgressive,
+  type Product,
+  type SearchMeta,
+} from "../data/products";
 
 interface TrendingProductsProps {
   searchQuery?: string;
@@ -14,6 +19,12 @@ export default function TrendingProducts({
 }: TrendingProductsProps) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [updatingStores, setUpdatingStores] = useState(false);
+  const [pendingMarketplaces, setPendingMarketplaces] = useState<string[]>([]);
+  const [searchMeta, setSearchMeta] = useState<SearchMeta | null>(null);
   const [error, setError] = useState("");
 
   // Filter & Sort states
@@ -21,39 +32,74 @@ export default function TrendingProducts({
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
 
   useEffect(() => {
+    setSelectedBrand("all");
+    setCurrentPage(1);
+    setHasMore(false);
+    setLoadingMore(false);
+
     if (overrideProducts !== null) {
       setProducts(overrideProducts);
       setLoading(false);
+      setUpdatingStores(false);
+      setPendingMarketplaces([]);
+      setSearchMeta(null);
       setError("");
       return;
     }
 
-    let cancelled = false;
+    const controller = new AbortController();
 
     const loadProducts = async () => {
-      // If user provided a query, search for it; otherwise load trending default "Nova"
       const queryToRun = searchQuery.trim().length >= 2 ? searchQuery.trim() : "phone";
 
       try {
         setLoading(true);
+        setUpdatingStores(false);
+        setPendingMarketplaces([]);
+        setSearchMeta(null);
         setError("");
 
-        const data = await fetchProducts(queryToRun);
-
-        if (!cancelled) {
-          setProducts(data);
-        }
+        await searchProductsProgressive(
+          queryToRun,
+          {
+            onStatus: (pending) => {
+              if (!controller.signal.aborted) {
+                setPendingMarketplaces(pending);
+              }
+            },
+            onPartial: (partialProducts, meta) => {
+              if (!controller.signal.aborted) {
+                setProducts(partialProducts);
+                setLoading(false);
+                setUpdatingStores(true);
+                setPendingMarketplaces(meta.pendingMarketplaces || []);
+                setHasMore(Boolean(meta.hasMore));
+                setSearchMeta(meta);
+              }
+            },
+            onComplete: (finalProducts, meta) => {
+              if (!controller.signal.aborted) {
+                setProducts(finalProducts);
+                setLoading(false);
+                setUpdatingStores(false);
+                setPendingMarketplaces(meta.pendingMarketplaces || []);
+                setCurrentPage(meta.page || 1);
+                setHasMore(Boolean(meta.hasMore));
+                setSearchMeta(meta);
+              }
+            },
+          },
+          controller.signal
+        );
       } catch (err) {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setError(
             err instanceof Error
               ? err.message
               : "Something went wrong while fetching products."
           );
-        }
-      } finally {
-        if (!cancelled) {
           setLoading(false);
+          setUpdatingStores(false);
         }
       }
     };
@@ -61,7 +107,7 @@ export default function TrendingProducts({
     loadProducts();
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [searchQuery, overrideProducts]);
 
@@ -101,6 +147,28 @@ export default function TrendingProducts({
     return result;
   }, [products, selectedBrand, sortBy]);
 
+  const handleLoadMore = async () => {
+    if (loadingMore || !hasMore || overrideProducts !== null) return;
+    const queryToRun = searchQuery.trim().length >= 2 ? searchQuery.trim() : "phone";
+    const nextPage = currentPage + 1;
+
+    try {
+      setLoadingMore(true);
+      const { products: nextItems, meta } = await fetchProductsPage(queryToRun, nextPage, 12);
+      setProducts((prev) => {
+        const seen = new Set(prev.map((p) => p.id));
+        const uniqueNew = nextItems.filter((item) => !seen.has(item.id));
+        return [...prev, ...uniqueNew];
+      });
+      setCurrentPage(nextPage);
+      setHasMore(Boolean(meta.hasMore) && nextItems.length > 0);
+    } catch {
+      setHasMore(false);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
   return (
     <section id="trending" className="bg-slate-50 py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -118,14 +186,23 @@ export default function TrendingProducts({
             </h2>
 
             <p className="mt-3 text-slate-500">
-              {searchQuery
+              {loading
+                ? `Searching across marketplaces${pendingMarketplaces.length > 0 ? ` (${pendingMarketplaces.join(", ")})` : ""}...`
+                : searchQuery
                 ? `Found ${products.length} matching models across verified marketplaces.`
                 : "Select any model to compare real-time prices, shipping, and availability."}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            {isLive ? (
+            {(loading || updatingStores) ? (
+              <span className="flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3.5 py-1.5 text-xs font-semibold text-blue-700">
+                <LoaderCircle size={13} className="animate-spin" />
+                {updatingStores
+                  ? `Checking remaining stores${pendingMarketplaces.length > 0 ? ` (${pendingMarketplaces.length})` : ""}...`
+                  : "Fetching live prices..."}
+              </span>
+            ) : isLive ? (
               <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-xs font-semibold text-emerald-700">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 Live Marketplace Feed
@@ -209,20 +286,51 @@ export default function TrendingProducts({
         )}
 
         {!loading && !error && filteredAndSortedProducts.length > 0 && (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {filteredAndSortedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {filteredAndSortedProducts.map((product, index) => (
+                <ProductCard key={product.id} product={product} index={index} />
+              ))}
+            </div>
+
+            {hasMore && overrideProducts === null && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={handleLoadMore}
+                  disabled={loadingMore}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-60"
+                >
+                  {loadingMore ? (
+                    <>
+                      <LoaderCircle size={16} className="animate-spin text-blue-600" />
+                      Loading more products...
+                    </>
+                  ) : (
+                    "Load more products"
+                  )}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        {!loading && !error && searchMeta?.statusNotice && (
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs font-medium text-amber-800">
+            {searchMeta.statusNotice}
           </div>
         )}
 
         {!loading && !error && filteredAndSortedProducts.length === 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
             <h3 className="text-lg font-bold text-slate-900">
-              No products found for this filter
+              {searchMeta?.statusNotice
+                ? "Live marketplace search unavailable right now"
+                : "No products found for this filter"}
             </h3>
             <p className="mt-2 text-sm text-slate-500">
-              Try switching your brand filter or search term.
+              {searchMeta?.statusNotice ||
+                "Try switching your brand filter or search term."}
             </p>
           </div>
         )}
@@ -231,6 +339,11 @@ export default function TrendingProducts({
           <span>• Prices updated automatically</span>
           <span>• Out of stock offers excluded from best deal</span>
           <span>• All amounts in Indian Rupees (₹)</span>
+          {searchMeta?.durationMs !== undefined && searchMeta?.durationMs !== null && !loading && (
+            <span>
+              • {searchMeta.cached ? "Instant cached results" : `Searched in ${(searchMeta.durationMs / 1000).toFixed(2)}s`}
+            </span>
+          )}
         </div>
       </div>
     </section>

@@ -17,9 +17,12 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto flex w-full max-w-2xl items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-blue-950/5 focus-within:border-blue-400"
+      className="group mx-auto flex w-full max-w-2xl items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-blue-950/5 transition-all duration-300 focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-100/80 focus-within:shadow-blue-600/10"
     >
-      <Search className="ml-3 shrink-0 text-slate-400" size={21} />
+      <Search
+        className="ml-3 shrink-0 text-slate-400 transition-all duration-200 group-focus-within:scale-110 group-focus-within:text-blue-600"
+        size={21}
+      />
 
       <input
         value={query}
@@ -30,7 +33,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
 
       <button
         type="submit"
-        className="shrink-0 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:px-7"
+        className="shrink-0 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20 sm:px-7"
       >
         Search
       </button>

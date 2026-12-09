@@ -1,201 +1,1789 @@
 {
   "products": {
     "amz_B0HDPDGKJ4": {
-      "id": "amz_B0HDPDGKJ4",
-      "title": "Lava Bold N4 Lite (Empire Gold, 3GB RAM, 32GB Storage) | 6.56\" qHD Display | 8MP Rear Camera | 5000 mAh Battery | Free Service @ Home | Fingerprint Reader | Charger & Phone-Cover in Box",
-      "brand": "Amazon",
-      "model": "Lava Bold N4 Lite (Empire Gold, 3GB RAM, 32GB Storage) | 6.56\" qHD Display | 8MP Rear Camera | 5000 mAh Battery | Free Service @ Home | Fingerprint Reader | Charger & Phone-Cover in Box",
-      "variant": "3GB/32GB / Gold",
       "image": "https://m.media-amazon.com/images/I/61WigEFZpKL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-11-29T10:31:29.643155+00:00",
       "offers": [
         {
-          "marketplace": "Amazon",
-          "price": 8299.0,
-          "original_price": 9999.0,
-          "shipping": 0.0,
-          "in_stock": true,
-          "url": "https://www.amazon.in/dp/B0HDPDGKJ4",
+          "is_live": true,
           "checked_at": "2026-11-29T10:31:25.777999+00:00",
-          "is_live": true
+          "price": 8299.0,
+          "shipping": 0.0,
+          "original_price": 9999.0,
+          "url": "https://www.amazon.in/dp/B0HDPDGKJ4",
+          "marketplace": "Amazon",
+          "in_stock": true
         }
       ],
-      "is_live": true,
-      "updated_at": "2026-11-29T10:31:29.643155+00:00"
+      "model": "Lava Bold N4 Lite (Empire Gold, 3GB RAM, 32GB Storage) | 6.56\" qHD Display | 8MP Rear Camera | 5000 mAh Battery | Free Service @ Home | Fingerprint Reader | Charger & Phone-Cover in Box",
+      "id": "amz_B0HDPDGKJ4",
+      "brand": "Amazon",
+      "title": "Lava Bold N4 Lite (Empire Gold, 3GB RAM, 32GB Storage) | 6.56\" qHD Display | 8MP Rear Camera | 5000 mAh Battery | Free Service @ Home | Fingerprint Reader | Charger & Phone-Cover in Box",
+      "variant": "3GB/32GB / Gold"
     },
     "mkt_catalogid:11509951153153522936,productid:931896387302490192,gpcid:10824837258079012573,headlineOfferDocid:5954356728334040851,rds:PC_10824837258079012573|PROD_PC_10824837258079012573,imageDocid:12037642400311829126,mid:576462563297429148,pvt:hg,pvf:": {
-      "id": "mkt_catalogid:11509951153153522936,productid:931896387302490192,gpcid:10824837258079012573,headlineOfferDocid:5954356728334040851,rds:PC_10824837258079012573|PROD_PC_10824837258079012573,imageDocid:12037642400311829126,mid:576462563297429148,pvt:hg,pvf:",
-      "title": "Nothing Phone 5G",
-      "brand": "Product",
-      "model": "Nothing Phone 5G",
-      "variant": "Standard",
       "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQPx6i-RPfuPQIPQcqMysdYXUhvmOVCC72PS2RMyMrlGjqYrVhDRRvw4fdr9d7K_XEXKOpxnxI_kWAYwFsnoMNN-15D1U-_QQ",
+      "is_live": true,
+      "updated_at": "2026-11-29T10:31:29.872665+00:00",
       "offers": [
         {
-          "marketplace": "Zepto",
-          "price": 16601.0,
-          "original_price": null,
-          "shipping": 0.0,
-          "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=phone&prds=catalogid:11509951153153522936,productid:931896387302490192,gpcid:10824837258079012573,headlineOfferDocid:5954356728334040851,rds:PC_10824837258079012573|PROD_PC_10824837258079012573,imageDocid:12037642400311829126,mid:576462563297429148,pvt:hg,pvf:&gl=in&hl=en",
+          "is_live": true,
           "checked_at": "2026-11-29T10:31:28.647190+00:00",
-          "is_live": true
+          "price": 16601.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=phone&prds=catalogid:11509951153153522936,productid:931896387302490192,gpcid:10824837258079012573,headlineOfferDocid:5954356728334040851,rds:PC_10824837258079012573|PROD_PC_10824837258079012573,imageDocid:12037642400311829126,mid:576462563297429148,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Zepto",
+          "in_stock": true
         },
         {
-          "marketplace": "Amazon",
+          "is_live": true,
+          "checked_at": "2026-11-29T10:31:28.647190+00:00",
           "price": 43890.0,
+          "shipping": 0.0,
           "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=phone&prds=catalogid:2238576696218941823,productid:8676048258052108212,gpcid:17094656570452982103,headlineOfferDocid:6267690108265929570,rds:,imageDocid:8710004319558585080,mid:576462917346455276,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Nothing Phone 5G",
+      "id": "mkt_catalogid:11509951153153522936,productid:931896387302490192,gpcid:10824837258079012573,headlineOfferDocid:5954356728334040851,rds:PC_10824837258079012573|PROD_PC_10824837258079012573,imageDocid:12037642400311829126,mid:576462563297429148,pvt:hg,pvf:",
+      "brand": "Product",
+      "title": "Nothing Phone 5G",
+      "variant": "Standard"
+    },
+    "amz_B0HLL4CJH1": {
+      "image": "https://m.media-amazon.com/images/I/51bnjVbdLbL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-11-29T11:25:27.709048+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:21.424234+00:00",
+          "price": 12999.0,
+          "shipping": 0.0,
+          "original_price": 26999.0,
+          "url": "https://www.amazon.in/dp/B0HLL4CJH1",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Compatible with iPhone 15 \u2013 Original-Quality OLED Screen with Touch Digitizer",
+      "id": "amz_B0HLL4CJH1",
+      "brand": "Amazon",
+      "title": "Compatible with iPhone 15 \u2013 Original-Quality OLED Screen with Touch Digitizer",
+      "variant": "Standard"
+    },
+    "amz_B0GQVL6STN": {
+      "image": "https://m.media-amazon.com/images/I/61ULimPWODL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-11-29T11:25:27.868235+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:21.424234+00:00",
+          "price": 74990.0,
+          "shipping": 0.0,
+          "original_price": 79900.0,
+          "url": "https://www.amazon.in/dp/B0GQVL6STN",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Apple iPhone 17e 256 GB: 15.40 cm (6.1\u2033) Super Retina XDR Display, A19 Chip, All-Day Battery Life, 48MP Fusion Camera, 256GB Starting Storage; Black",
+      "id": "amz_B0GQVL6STN",
+      "brand": "apple",
+      "title": "Apple iPhone 17e 256 GB: 15.40 cm (6.1\u2033) Super Retina XDR Display, A19 Chip, All-Day Battery Life, 48MP Fusion Camera, 256GB Starting Storage; Black",
+      "variant": "256GB / Black"
+    },
+    "mkt_catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:": {
+      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTLQK4P7Tp8L4WO6NFsTrjuuX4QQh2yFQ3p60X5RiWH2wgzhfn7",
+      "is_live": true,
+      "updated_at": "2026-11-29T11:25:28.015056+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "price": 56900.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Zepto",
+          "in_stock": true
+        },
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "price": 48999.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:7991829112168492419,productid:11492613557542721625,gpcid:4702526954592161872,headlineOfferDocid:1884085298236968739,rds:PC_4702526954592161872|PROD_PC_4702526954592161872,imageDocid:1494427308703999207,mid:576462756293218671,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Maple Store",
+          "in_stock": true
+        },
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "price": 45999.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:,productid:6700251440599931343,gpcid:,headlineOfferDocid:6700251440599931343,rds:,imageDocid:4161091937545779457,mid:,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Cashify",
+          "in_stock": true
+        },
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "price": 59900.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:,productid:11447893697458706496,gpcid:,headlineOfferDocid:11447893697458706496,rds:,imageDocid:358626415595697490,mid:,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Flipshope",
+          "in_stock": true
+        }
+      ],
+      "model": "Apple iPhone 15",
+      "id": "mkt_catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:",
+      "brand": "apple",
+      "title": "Apple iPhone 15",
+      "variant": "Standard"
+    },
+    "mkt_catalogid:,productid:2555548548596302155,gpcid:,headlineOfferDocid:2555548548596302155,rds:,imageDocid:600066332031338336,mid:,pvt:hg,pvf:": {
+      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRmNd2by9QSC3trMd8oLytNqroaTdy6KfDI3ojbVaBOlDg_wNOHs2zpwSsHXrkR6w8BsYdh2ajRQJph6dI9_YjCBWo2gSZ_Aq5JWBPUtxvHmJhbhh4n_OVv",
+      "is_live": true,
+      "updated_at": "2026-11-29T11:25:28.184004+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "price": 76030.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:,productid:2555548548596302155,gpcid:,headlineOfferDocid:2555548548596302155,rds:,imageDocid:600066332031338336,mid:,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Apple iPhone 15 (256 GB) - Black with Protect+ with AppleCare Services",
+      "id": "mkt_catalogid:,productid:2555548548596302155,gpcid:,headlineOfferDocid:2555548548596302155,rds:,imageDocid:600066332031338336,mid:,pvt:hg,pvf:",
+      "brand": "apple",
+      "title": "Apple iPhone 15 (256 GB) - Black with Protect+ with AppleCare Services",
+      "variant": "256GB / Black"
+    },
+    "mkt_catalogid:9976131909652689799,productid:11171837382210985009,gpcid:11228330366371506677,headlineOfferDocid:8021667726368928428,rds:,imageDocid:1567758956976056935,mid:576462917584247589,pvt:hg,pvf:": {
+      "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ4DiMb5HwqRqh8lFCZkSAhz-lcq81dDbGIXYSXnvTvz2Y2YERR",
+      "is_live": true,
+      "updated_at": "2026-11-29T11:25:28.366580+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "price": 699.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:9976131909652689799,productid:11171837382210985009,gpcid:11228330366371506677,headlineOfferDocid:8021667726368928428,rds:,imageDocid:1567758956976056935,mid:576462917584247589,pvt:hg,pvf:&gl=in&hl=en",
+          "marketplace": "Rezoni",
+          "in_stock": true
+        }
+      ],
+      "model": "iPhone 15",
+      "id": "mkt_catalogid:9976131909652689799,productid:11171837382210985009,gpcid:11228330366371506677,headlineOfferDocid:8021667726368928428,rds:,imageDocid:1567758956976056935,mid:576462917584247589,pvt:hg,pvf:",
+      "brand": "Product",
+      "title": "iPhone 15",
+      "variant": "Standard"
+    },
+    "p1": {
+      "id": "p1",
+      "title": "Nova X5 Smartphone",
+      "brand": "Nova",
+      "model": "X5",
+      "variant": "8GB/128GB",
+      "offers": [
+        {
+          "marketplace": "MegaMart",
+          "price": 18999,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-09T04:35:49.141658+00:00"
+        },
+        {
+          "marketplace": "QuickKart",
+          "price": 18499,
+          "shipping": 99,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-09T01:35:49.141695+00:00"
+        },
+        {
+          "marketplace": "ValueBazaar",
+          "price": 17999,
+          "shipping": null,
+          "in_stock": false,
+          "url": "#",
+          "checked_at": "2026-12-05T22:35:49.141703+00:00"
+        }
+      ]
+    },
+    "p2": {
+      "id": "p2",
+      "title": "Nova X5 Smartphone",
+      "brand": "Nova",
+      "model": "X5",
+      "variant": "8GB/256GB",
+      "offers": [
+        {
+          "marketplace": "MegaMart",
+          "price": 21999,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-09T03:35:49.141708+00:00"
+        },
+        {
+          "marketplace": "QuickKart",
+          "price": 22499,
+          "shipping": null,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-09T00:35:49.141713+00:00"
+        }
+      ]
+    },
+    "p3": {
+      "id": "p3",
+      "title": "Aero Buds Pro Earbuds",
+      "brand": "Aero",
+      "model": "Buds Pro",
+      "variant": "Black",
+      "offers": [
+        {
+          "marketplace": "MegaMart",
+          "price": 2499,
+          "shipping": 49,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-09T05:35:49.141717+00:00"
+        },
+        {
+          "marketplace": "ValueBazaar",
+          "price": 2299,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-09T02:35:49.141725+00:00"
+        }
+      ]
+    },
+    "p4": {
+      "id": "p4",
+      "title": "Zenith 15 Laptop",
+      "brand": "Zenith",
+      "model": "Z15",
+      "variant": "16GB/512GB",
+      "offers": [
+        {
+          "marketplace": "QuickKart",
+          "price": 52999,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-08T22:35:49.141729+00:00"
+        },
+        {
+          "marketplace": "MegaMart",
+          "price": 54499,
+          "shipping": 0,
+          "in_stock": true,
+          "url": "#",
+          "checked_at": "2026-12-08T21:35:49.141734+00:00"
+        }
+      ]
+    },
+    "amz_B0CS5ZZMN8": {
+      "image": "https://m.media-amazon.com/images/I/71jOyQ1HLqL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 59999.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.amazon.in/dp/B0CS5ZZMN8",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy S24 5G AI Smartphone (Amber Yellow, 8GB, 128GB Storage)",
+      "id": "amz_B0CS5ZZMN8",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy S24 5G AI Smartphone (Amber Yellow, 8GB, 128GB Storage)",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (128GB storage, Yellow) compared across verified marketplace offers.",
+      "variant": "128GB / Yellow"
+    },
+    "amz_B0CS69N54K": {
+      "image": "https://m.media-amazon.com/images/I/61+g6KrDXdL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 66999.0,
+          "shipping": 0.0,
+          "original_price": 79999.0,
+          "url": "https://www.amazon.in/dp/B0CS69N54K",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung S24 5G AI Smartphone (Marble Gray, 8GB RAM, 256GB Storage)",
+      "id": "amz_B0CS69N54K",
+      "brand": "Samsung",
+      "title": "Samsung S24 5G AI Smartphone (Marble Gray, 8GB RAM, 256GB Storage)",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (8GB RAM, 256GB storage, Grey) compared across verified marketplace offers.",
+      "variant": "8GB/256GB / Grey"
+    },
+    "amz_B0CS6M6JLF": {
+      "image": "https://m.media-amazon.com/images/I/71jOyQ1HLqL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 66999.0,
+          "shipping": 0.0,
+          "original_price": 89999.0,
+          "url": "https://www.amazon.in/dp/B0CS6M6JLF",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy S24 5G AI Smartphone (Amber Yellow, 8GB, 512GB Storage)",
+      "id": "amz_B0CS6M6JLF",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy S24 5G AI Smartphone (Amber Yellow, 8GB, 512GB Storage)",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (512GB storage, Yellow) compared across verified marketplace offers.",
+      "variant": "512GB / Yellow"
+    },
+    "amz_B0DHL7YT5S": {
+      "image": "https://m.media-amazon.com/images/I/71eUNTW+nJL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 39999.0,
+          "shipping": 0.0,
+          "original_price": null,
+          "url": "https://www.amazon.in/dp/B0DHL7YT5S",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy S24 FE 5G AI Smartphone (Graphite, 8GB RAM, 128GB Storage)",
+      "id": "amz_B0DHL7YT5S",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy S24 FE 5G AI Smartphone (Graphite, 8GB RAM, 128GB Storage)",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (8GB RAM, 128GB storage) compared across verified marketplace offers.",
+      "variant": "8GB/128GB"
+    },
+    "amz_B0DSKMV3ZC": {
+      "image": "https://m.media-amazon.com/images/I/7114RlvzXnL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 104999.0,
+          "shipping": 0.0,
+          "original_price": 129999.0,
+          "url": "https://www.amazon.in/dp/B0DSKMV3ZC",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy S25 Ultra 5G AI Smartphone (Titanium Gray, 12GB RAM, 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included",
+      "id": "amz_B0DSKMV3ZC",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy S25 Ultra 5G AI Smartphone (Titanium Gray, 12GB RAM, 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (12GB RAM, Titanium) compared across verified marketplace offers.",
+      "variant": "12GB / Titanium"
+    },
+    "amz_B0FDL5T1PF": {
+      "image": "https://m.media-amazon.com/images/I/61x2YvxqdGL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 128999.0,
+          "shipping": 0.0,
+          "original_price": 184999.0,
+          "url": "https://www.amazon.in/dp/B0FDL5T1PF",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy Z Fold7 5G Mobile with Galaxy AI (Silver Shadow, 12GB RAM, 256GB Storage), Ultra Sleek Design with 200MP Camera, Ultra-Smooth Gaming with Powerful Snapdragon 8 Elite, Google Gemini",
+      "id": "amz_B0FDL5T1PF",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy Z Fold7 5G Mobile with Galaxy AI (Silver Shadow, 12GB RAM, 256GB Storage), Ultra Sleek Design with 200MP Camera, Ultra-Smooth Gaming with Powerful Snapdragon 8 Elite, Google Gemini",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (12GB RAM, Silver) compared across verified marketplace offers.",
+      "variant": "12GB / Silver"
+    },
+    "amz_B0FNMQW9HW": {
+      "image": "https://m.media-amazon.com/images/I/4143cMel2GL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 46290.0,
+          "shipping": 0.0,
+          "original_price": 89999.0,
+          "url": "https://www.amazon.in/dp/B0FNMQW9HW",
+          "marketplace": "Amazon",
+          "in_stock": true
+        },
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 46250.0,
+          "shipping": 0.0,
+          "original_price": 89999.0,
+          "url": "https://www.amazon.in/dp/B0FNMR6KTQ",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy S25 FE 5G Smartphone with Galaxy AI (JetBlack, 8GB RAM, 128GB Storage), 12MP Front Camera, ProVisual Engine, Long Battery Life",
+      "id": "amz_B0FNMQW9HW",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy S25 FE 5G Smartphone with Galaxy AI (JetBlack, 8GB RAM, 128GB Storage), 12MP Front Camera, ProVisual Engine, Long Battery Life",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (8GB RAM, 128GB storage) compared across verified marketplace offers.",
+      "variant": "8GB/128GB"
+    },
+    "amz_B0H1WY466V": {
+      "image": "https://m.media-amazon.com/images/I/71xIbwtt23L._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 45999.0,
+          "shipping": 0.0,
+          "original_price": 52999.0,
+          "url": "https://www.amazon.in/dp/B0H1WY466V",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy A56 5G Mobile (Awesome Violet Glow, 8GB, 256GB) | Segment Most Complete Triple Camera | 50MP | AI Editing | 4nm Processor | sAMOLED | 5000mAh | Gorilla Glass Victus+| Knox Security",
+      "id": "amz_B0H1WY466V",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy A56 5G Mobile (Awesome Violet Glow, 8GB, 256GB) | Segment Most Complete Triple Camera | 50MP | AI Editing | 4nm Processor | sAMOLED | 5000mAh | Gorilla Glass Victus+| Knox Security",
+      "is_accessory": false,
+      "category": "gaming_laptop",
+      "description": "Samsung gaming laptop (256GB storage) compared across verified marketplace offers.",
+      "variant": "256GB"
+    },
+    "amz_B0H5Q6HHWC": {
+      "image": "https://m.media-amazon.com/images/I/41Xf+5AFYUL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 61530.0,
+          "shipping": 0.0,
+          "original_price": 114999.0,
+          "url": "https://www.amazon.in/dp/B0H5Q6HHWC",
+          "marketplace": "Amazon",
+          "in_stock": true
+        },
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 61749.0,
+          "shipping": 0.0,
+          "original_price": 114999.0,
+          "url": "https://www.amazon.in/dp/B0H3FM2V3Z",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy S25 5G (Silver Shadow, 256 GB) (12 GB RAM) | AI-Powered Smartphone | Advanced Camera | Premium Display | Powerful Performance | Long-Lasting Battery | 5G Connectivity",
+      "id": "amz_B0H5Q6HHWC",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy S25 5G (Silver Shadow, 256 GB) (12 GB RAM) | AI-Powered Smartphone | Advanced Camera | Premium Display | Powerful Performance | Long-Lasting Battery | 5G Connectivity",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (12GB RAM, 256GB storage, Silver) compared across verified marketplace offers.",
+      "variant": "12GB/256GB / Silver"
+    },
+    "amz_B0HDYYYY13": {
+      "image": "https://m.media-amazon.com/images/I/51050uqKa-L._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 25299.0,
+          "shipping": 0.0,
+          "original_price": 46999.0,
+          "url": "https://www.amazon.in/dp/B0HDYYYY13",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy F70 Pro 5G (Alpha Black, 128 GB) (6 GB RAM)",
+      "id": "amz_B0HDYYYY13",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy F70 Pro 5G (Alpha Black, 128 GB) (6 GB RAM)",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (6GB RAM, 128GB storage, Black) compared across verified marketplace offers.",
+      "variant": "6GB/128GB / Black"
+    },
+    "amz_B0HJ1YVT1V": {
+      "image": "https://m.media-amazon.com/images/I/41KsebppJcL._AC_UY654_FMwebp_QL65_.jpg",
+      "is_live": true,
+      "updated_at": "2026-12-08T07:47:32.519790+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-08T07:47:29.474888+00:00",
+          "price": 27199.0,
+          "shipping": 0.0,
+          "original_price": 39499.0,
+          "url": "https://www.amazon.in/dp/B0HJ1YVT1V",
+          "marketplace": "Amazon",
+          "in_stock": true
+        }
+      ],
+      "model": "Samsung Galaxy A36 5G (Dark Blue, 8GB RAM, 128GB Storage) | Snapdragon 6 Gen 3 Octa-Core Processor | 50MP + 8MP AI Dual Camera | 12MP Front Camera | 6.7-inch FHD+ Super AMOLED 120Hz Display |",
+      "id": "amz_B0HJ1YVT1V",
+      "brand": "Samsung",
+      "title": "Samsung Galaxy A36 5G (Dark Blue, 8GB RAM, 128GB Storage) | Snapdragon 6 Gen 3 Octa-Core Processor | 50MP + 8MP AI Dual Camera | 12MP Front Camera | 6.7-inch FHD+ Super AMOLED 120Hz Display |",
+      "is_accessory": false,
+      "category": "smartphone",
+      "description": "Samsung smartphone (8GB RAM, 128GB storage, Blue) compared across verified marketplace offers.",
+      "variant": "8GB/128GB / Blue"
+    },
+    "amz_speed_1": {
+      "image": null,
+      "is_live": true,
+      "updated_at": "2026-12-07T17:24:10.118294+00:00",
+      "offers": [
+        {
+          "is_live": true,
+          "checked_at": "2026-12-03T12:00:00+00:00",
+          "price": 19999.0,
+          "shipping": 0.0,
+          "original_price": 21999.0,
+          "url": "https://example.com/amz_speed_1",
+          "marketplace": "Amazon",
+          "in_stock": true
+        },
+        {
+          "is_live": true,
+          "checked_at": "2026-12-03T12:00:00+00:00",
+          "price": 19499.0,
+          "shipping": 0.0,
+          "original_price": 21499.0,
+          "url": "https://example.com/mkt_speed_1",
+          "marketplace": "Flipkart",
+          "in_stock": true
+        }
+      ],
+      "model": "SpeedTest Phone X9 128GB",
+      "id": "amz_speed_1",
+      "brand": "Speedtest",
+      "title": "SpeedTest Phone X9 128GB",
+      "is_accessory": false,
+      "category": "electronics",
+      "description": "Speedtest electronic product (128GB storage) compared across verified marketplace offers.",
+      "variant": "128GB"
+    },
+    "test_item_cloud": {
+      "title": "Cloud Test Product",
+      "variant": "128GB",
+      "updated_at": "2026-11-29T10:25:13.605621+00:00",
+      "brand": "Google",
+      "model": "Pixel 9",
+      "id": "test_item_cloud",
+      "offers": [
+        {
+          "shipping": 0.0,
+          "is_live": true,
+          "url": "#",
+          "checked_at": "2026-11-29T10:00:00Z",
+          "marketplace": "Google Store",
+          "price": 79999.0,
+          "in_stock": true
+        }
+      ]
+    },
+    "amz_B0G2BBWKCP": {
+      "id": "amz_B0G2BBWKCP",
+      "title": "Redmi 15C 5G Prime Edition (Midnight Black, 6GB + 128GB) | Massive 6000mAh Battery | Segment's Largest 17.53cm Display Up to 120Hz | MediaTek Dimensity 6300 | 33W Fast Charging | 50MP AI Dual Camera",
+      "brand": "Redmi",
+      "model": "Redmi 15C 5G Prime Edition (Midnight Black, 6GB + 128GB) | Massive 6000mAh Battery | Segment's Largest 17.53cm Display Up to 120Hz | MediaTek Dimensity 6300 | 33W Fast Charging | 50MP AI Dual Camera",
+      "variant": "6GB/128GB / Black",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Redmi smartphone (6GB RAM, 128GB storage, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/71ZhqpWm9oL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 19999.0,
+          "original_price": 31999.0,
           "shipping": 0.0,
           "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=phone&prds=catalogid:2238576696218941823,productid:8676048258052108212,gpcid:17094656570452982103,headlineOfferDocid:6267690108265929570,rds:,imageDocid:8710004319558585080,mid:576462917346455276,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T10:31:28.647190+00:00",
+          "url": "https://www.amazon.in/dp/B0G2BBWKCP",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
           "is_live": true
         }
       ],
       "is_live": true,
-      "updated_at": "2026-11-29T10:31:29.872665+00:00"
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
     },
-    "amz_B0HLL4CJH1": {
-      "id": "amz_B0HLL4CJH1",
-      "title": "Compatible with iPhone 15 \u2013 Original-Quality OLED Screen with Touch Digitizer",
-      "brand": "Amazon",
-      "model": "Compatible with iPhone 15 \u2013 Original-Quality OLED Screen with Touch Digitizer",
-      "variant": "Standard",
-      "image": "https://m.media-amazon.com/images/I/51bnjVbdLbL._AC_UY654_FMwebp_QL65_.jpg",
+    "amz_B0H8NW369M": {
+      "id": "amz_B0H8NW369M",
+      "title": "Zeno 100 Lite | UNISOC Octa-Core Processor | 2GB + 4GB RAM 64GB Storage | 5000mAh Battery | 6.6\" HD+ 90Hz Display | DTS Sound | Titanium Gold",
+      "brand": "Marketplace",
+      "model": "Zeno 100 Lite | UNISOC Octa-Core Processor | 2GB + 4GB RAM 64GB Storage | 5000mAh Battery | 6.6\" HD+ 90Hz Display | DTS Sound | Titanium Gold",
+      "variant": "4GB/64GB / Titanium",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Smartphone (4GB RAM, 64GB storage, Titanium) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/618fBXc1CLL._AC_UY654_FMwebp_QL65_.jpg",
       "offers": [
         {
           "marketplace": "Amazon",
-          "price": 12999.0,
+          "price": 7999.0,
+          "original_price": 11999.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0H8NW369M",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
+    },
+    "amz_B0H8TG6ZM2": {
+      "id": "amz_B0H8TG6ZM2",
+      "title": "Motorola g37 Power (Pantone Impenetrable, 4GB RAM, 64GB Storage) | MediaTek Dimensity 6400 Octa-Core Processor | 50MP AI Rear Camera | 8MP Front Camera | 6.66-inch HD+ 120Hz Display | 7000mAh Battery",
+      "brand": "Motorola",
+      "model": "Motorola g37 Power (Pantone Impenetrable, 4GB RAM, 64GB Storage) | MediaTek Dimensity 6400 Octa-Core Processor | 50MP AI Rear Camera | 8MP Front Camera | 6.66-inch HD+ 120Hz Display | 7000mAh Battery",
+      "variant": "4GB/64GB",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Motorola smartphone (4GB RAM, 64GB storage) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/61iP3Z2jTuL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 14997.0,
+          "original_price": 26499.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0H8TG6ZM2",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
+    },
+    "amz_B0FN7QTRPY": {
+      "id": "amz_B0FN7QTRPY",
+      "title": "Samsung Galaxy M07 Mobile (Black, 4GB RAM, 64GB Storage) | MediaTek Helio G99 | AnTuTu 624K | IP54| 50MP Camera | 7.6mm Slim | 5000mAh Battery | 25W Fast Charging | 6 Gen OS Upgrades | Without Charger",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy M07 Mobile (Black, 4GB RAM, 64GB Storage) | MediaTek Helio G99 | AnTuTu 624K | IP54| 50MP Camera | 7.6mm Slim | 5000mAh Battery | 25W Fast Charging | 6 Gen OS Upgrades | Without Charger",
+      "variant": "4GB/64GB / Black",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Samsung smartphone (4GB RAM, 64GB storage, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/610lbucItmL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 11999.0,
+          "original_price": 16999.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0FN7QTRPY",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
+    },
+    "amz_B0H8XQ49B8": {
+      "id": "amz_B0H8XQ49B8",
+      "title": "Nothing Phone (4b) 5G (Black, 8GB RAM, 128GB Storage) | Snapdragon 6 Gen 4 Octa-Core Processor | 50MP + 8MP Dual Rear Camera | 16MP Front Camera | 6.77-inch AMOLED Display | 6000mAh Battery |",
+      "brand": "Nothing",
+      "model": "Nothing Phone (4b) 5G (Black, 8GB RAM, 128GB Storage) | Snapdragon 6 Gen 4 Octa-Core Processor | 50MP + 8MP Dual Rear Camera | 16MP Front Camera | 6.77-inch AMOLED Display | 6000mAh Battery |",
+      "variant": "8GB/128GB / Black",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Nothing smartphone (8GB RAM, 128GB storage, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/51py9rdEJaL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 32000.0,
+          "original_price": 54999.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0H8XQ49B8",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
+    },
+    "amz_B0GVG27VS7": {
+      "id": "amz_B0GVG27VS7",
+      "title": "REDMI A7 Pro 4G (Black, 4GB RAM, 64GB Storage) | Segment's Slimmest Smartphone | Segment's Largest 6300mAh Battery | Segment's Largest 17.53cm and Smoothest 120Hz Display | Charger in the Box",
+      "brand": "Redmi",
+      "model": "REDMI A7 Pro 4G (Black, 4GB RAM, 64GB Storage) | Segment's Slimmest Smartphone | Segment's Largest 6300mAh Battery | Segment's Largest 17.53cm and Smoothest 120Hz Display | Charger in the Box",
+      "variant": "4GB/64GB / Black",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Redmi smartphone (4GB RAM, 64GB storage, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/81ddi09Y88L._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 12699.0,
           "original_price": 26999.0,
           "shipping": 0.0,
           "in_stock": true,
-          "url": "https://www.amazon.in/dp/B0HLL4CJH1",
-          "checked_at": "2026-11-29T11:25:21.424234+00:00",
+          "url": "https://www.amazon.in/dp/B0GVG27VS7",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
           "is_live": true
         }
       ],
       "is_live": true,
-      "updated_at": "2026-11-29T11:25:27.709048+00:00"
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
     },
-    "amz_B0GQVL6STN": {
-      "id": "amz_B0GQVL6STN",
-      "title": "Apple iPhone 17e 256 GB: 15.40 cm (6.1\u2033) Super Retina XDR Display, A19 Chip, All-Day Battery Life, 48MP Fusion Camera, 256GB Starting Storage; Black",
-      "brand": "apple",
-      "model": "Apple iPhone 17e 256 GB: 15.40 cm (6.1\u2033) Super Retina XDR Display, A19 Chip, All-Day Battery Life, 48MP Fusion Camera, 256GB Starting Storage; Black",
-      "variant": "256GB / Black",
-      "image": "https://m.media-amazon.com/images/I/61ULimPWODL._AC_UY654_FMwebp_QL65_.jpg",
+    "amz_B0HJ2PR3FN": {
+      "id": "amz_B0HJ2PR3FN",
+      "title": "Itel Zeno 300 | 6000mAh Mega Battery Smartphone | 18W Type-C Fast Charging | 6.56\u201d HD+ 90Hz Display | Unisoc T7100 Octa-Core | 4GB + 8GB RAM, 64GB Storage | Android 16 Go | Silver Mist",
+      "brand": "Marketplace",
+      "model": "Itel Zeno 300 | 6000mAh Mega Battery Smartphone | 18W Type-C Fast Charging | 6.56\u201d HD+ 90Hz Display | Unisoc T7100 Octa-Core | 4GB + 8GB RAM, 64GB Storage | Android 16 Go | Silver Mist",
+      "variant": "8GB/64GB / Silver",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Smartphone (8GB RAM, 64GB storage, Silver) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/61HJN9WDaFL._AC_UY654_FMwebp_QL65_.jpg",
       "offers": [
         {
           "marketplace": "Amazon",
-          "price": 74990.0,
-          "original_price": 79900.0,
+          "price": 9499.0,
+          "original_price": 14999.0,
           "shipping": 0.0,
           "in_stock": true,
-          "url": "https://www.amazon.in/dp/B0GQVL6STN",
-          "checked_at": "2026-11-29T11:25:21.424234+00:00",
+          "url": "https://www.amazon.in/dp/B0HJ2PR3FN",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
           "is_live": true
         }
       ],
       "is_live": true,
-      "updated_at": "2026-11-29T11:25:27.868235+00:00"
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
     },
-    "mkt_catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:": {
-      "id": "mkt_catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:",
-      "title": "Apple iPhone 15",
-      "brand": "apple",
-      "model": "Apple iPhone 15",
-      "variant": "Standard",
-      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTLQK4P7Tp8L4WO6NFsTrjuuX4QQh2yFQ3p60X5RiWH2wgzhfn7",
+    "amz_B0HCNHGQDD": {
+      "id": "amz_B0HCNHGQDD",
+      "title": "iQOO Z11 5G (Aurora Green, 6GB RAM, 128GB Storage) | India's 1st MediaTek Dimensity 7500 Turbo Processor* | 3D Curved Display- Brightest Display in the Segment* | AI Captions- Record & Recap*",
+      "brand": "Iqoo",
+      "model": "iQOO Z11 5G (Aurora Green, 6GB RAM, 128GB Storage) | India's 1st MediaTek Dimensity 7500 Turbo Processor* | 3D Curved Display- Brightest Display in the Segment* | AI Captions- Record & Recap*",
+      "variant": "6GB/128GB / Green",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Iqoo smartphone (6GB RAM, 128GB storage, Green) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/61idJRWAvWL._AC_UY654_FMwebp_QL65_.jpg",
       "offers": [
         {
-          "marketplace": "Zepto",
-          "price": 56900.0,
-          "original_price": null,
+          "marketplace": "Amazon",
+          "price": 34999.0,
+          "original_price": 49999.0,
           "shipping": 0.0,
           "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T11:25:27.544929+00:00",
-          "is_live": true
-        },
-        {
-          "marketplace": "Maple Store",
-          "price": 48999.0,
-          "original_price": null,
-          "shipping": 0.0,
-          "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:7991829112168492419,productid:11492613557542721625,gpcid:4702526954592161872,headlineOfferDocid:1884085298236968739,rds:PC_4702526954592161872|PROD_PC_4702526954592161872,imageDocid:1494427308703999207,mid:576462756293218671,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T11:25:27.544929+00:00",
-          "is_live": true
-        },
-        {
-          "marketplace": "Cashify",
-          "price": 45999.0,
-          "original_price": null,
-          "shipping": 0.0,
-          "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:,productid:6700251440599931343,gpcid:,headlineOfferDocid:6700251440599931343,rds:,imageDocid:4161091937545779457,mid:,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T11:25:27.544929+00:00",
-          "is_live": true
-        },
-        {
-          "marketplace": "Flipshope",
-          "price": 59900.0,
-          "original_price": null,
-          "shipping": 0.0,
-          "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:,productid:11447893697458706496,gpcid:,headlineOfferDocid:11447893697458706496,rds:,imageDocid:358626415595697490,mid:,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "url": "https://www.amazon.in/dp/B0HCNHGQDD",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
           "is_live": true
         }
       ],
       "is_live": true,
-      "updated_at": "2026-11-29T11:25:28.015056+00:00"
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
     },
-    "mkt_catalogid:,productid:2555548548596302155,gpcid:,headlineOfferDocid:2555548548596302155,rds:,imageDocid:600066332031338336,mid:,pvt:hg,pvf:": {
-      "id": "mkt_catalogid:,productid:2555548548596302155,gpcid:,headlineOfferDocid:2555548548596302155,rds:,imageDocid:600066332031338336,mid:,pvt:hg,pvf:",
-      "title": "Apple iPhone 15 (256 GB) - Black with Protect+ with AppleCare Services",
-      "brand": "apple",
-      "model": "Apple iPhone 15 (256 GB) - Black with Protect+ with AppleCare Services",
-      "variant": "256GB / Black",
-      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRmNd2by9QSC3trMd8oLytNqroaTdy6KfDI3ojbVaBOlDg_wNOHs2zpwSsHXrkR6w8BsYdh2ajRQJph6dI9_YjCBWo2gSZ_Aq5JWBPUtxvHmJhbhh4n_OVv",
+    "amz_B0GPY2KG7B": {
+      "id": "amz_B0GPY2KG7B",
+      "title": "Lava Bold N2 Lite (Nilgiri Blue, 3 GB RAM, 64 GB Storage) | 6.75\" HD+ Display | 13MP AI Dual Rear Camera | 5000 mAh Battery | Secure Face Unlock | Fingerprint Reader | Charger & Phone-Cover in Box",
+      "brand": "Lava",
+      "model": "Lava Bold N2 Lite (Nilgiri Blue, 3 GB RAM, 64 GB Storage) | 6.75\" HD+ Display | 13MP AI Dual Rear Camera | 5000 mAh Battery | Secure Face Unlock | Fingerprint Reader | Charger & Phone-Cover in Box",
+      "variant": "3GB/64GB / Blue",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Lava smartphone (3GB RAM, 64GB storage, Blue) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/51i+M2TS4YL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 9299.0,
+          "original_price": 11499.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0GPY2KG7B",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
+    },
+    "amz_B07WYJVMY6": {
+      "id": "amz_B07WYJVMY6",
+      "title": "iQOO Z11 Lite 44W 5G (Midnight Blue, 4GB RAM, 64GB Storage)",
+      "brand": "Iqoo",
+      "model": "iQOO Z11 Lite 44W 5G (Midnight Blue, 4GB RAM, 64GB Storage)",
+      "variant": "4GB/64GB / Blue",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Iqoo smartphone (4GB RAM, 64GB storage, Blue) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/51XJr6CKc8L._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 17499.0,
+          "original_price": 30999.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B07WYJVMY6",
+          "checked_at": "2026-12-08T13:10:47.889358+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:10:47.937612+00:00"
+    },
+    "amz_B0G6DFS4HL": {
+      "id": "amz_B0G6DFS4HL",
+      "title": "Apple iPhone 15 (256 GB) - Blue with Protect+ with AppleCare Services",
+      "brand": "Apple",
+      "model": "Apple iPhone 15 (256 GB) - Blue with Protect+ with AppleCare Services",
+      "variant": "256GB / Blue",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Apple smartphone (256GB storage, Blue) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/41nQYgSQIcL._AC_UY654_FMwebp_QL65_.jpg",
       "offers": [
         {
           "marketplace": "Amazon",
           "price": 76030.0,
-          "original_price": null,
+          "original_price": 93399.0,
           "shipping": 0.0,
           "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:,productid:2555548548596302155,gpcid:,headlineOfferDocid:2555548548596302155,rds:,imageDocid:600066332031338336,mid:,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "url": "https://www.amazon.in/dp/B0G6DFS4HL",
+          "checked_at": "2026-12-08T13:11:25.879713+00:00",
           "is_live": true
         }
       ],
       "is_live": true,
-      "updated_at": "2026-11-29T11:25:28.184004+00:00"
+      "updated_at": "2026-12-08T13:11:25.918764+00:00"
     },
-    "mkt_catalogid:9976131909652689799,productid:11171837382210985009,gpcid:11228330366371506677,headlineOfferDocid:8021667726368928428,rds:,imageDocid:1567758956976056935,mid:576462917584247589,pvt:hg,pvf:": {
-      "id": "mkt_catalogid:9976131909652689799,productid:11171837382210985009,gpcid:11228330366371506677,headlineOfferDocid:8021667726368928428,rds:,imageDocid:1567758956976056935,mid:576462917584247589,pvt:hg,pvf:",
-      "title": "iPhone 15",
-      "brand": "Product",
-      "model": "iPhone 15",
-      "variant": "Standard",
-      "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ4DiMb5HwqRqh8lFCZkSAhz-lcq81dDbGIXYSXnvTvz2Y2YERR",
+    "amz_B0HCB97YK5": {
+      "id": "amz_B0HCB97YK5",
+      "title": "iQOO 15R (Triumph Silver 2026, 8GB RAM, 256GB Storage) | Snapdragon\u00ae 8 Gen 5 Processor | India\u2019s Slimmest Smartphone in 7600mAh Battery* | Segment's Most Stable 144FPS Gaming*",
+      "brand": "Iqoo",
+      "model": "iQOO 15R (Triumph Silver 2026, 8GB RAM, 256GB Storage) | Snapdragon\u00ae 8 Gen 5 Processor | India\u2019s Slimmest Smartphone in 7600mAh Battery* | Segment's Most Stable 144FPS Gaming*",
+      "variant": "8GB/256GB / Silver",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Iqoo smartphone (8GB RAM, 256GB storage, Silver) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/61RJGwzjcjL._AC_UY654_FMwebp_QL65_.jpg",
       "offers": [
         {
-          "marketplace": "Rezoni",
-          "price": 699.0,
-          "original_price": null,
+          "marketplace": "Amazon",
+          "price": 53999.0,
+          "original_price": 69999.0,
           "shipping": 0.0,
           "in_stock": true,
-          "url": "https://www.google.com/search?ibp=oshop&q=iPhone%2015&prds=catalogid:9976131909652689799,productid:11171837382210985009,gpcid:11228330366371506677,headlineOfferDocid:8021667726368928428,rds:,imageDocid:1567758956976056935,mid:576462917584247589,pvt:hg,pvf:&gl=in&hl=en",
-          "checked_at": "2026-11-29T11:25:27.544929+00:00",
+          "url": "https://www.amazon.in/dp/B0HCB97YK5",
+          "checked_at": "2026-12-08T13:11:36.324138+00:00",
           "is_live": true
         }
       ],
       "is_live": true,
-      "updated_at": "2026-11-29T11:25:28.366580+00:00"
+      "updated_at": "2026-12-08T13:11:36.360125+00:00"
+    },
+    "amz_B07WXRR2VH": {
+      "id": "amz_B07WXRR2VH",
+      "title": "iQOO Z11x 5G (Eclipse Black, 8GB RAM, 256GB Storage)",
+      "brand": "Iqoo",
+      "model": "iQOO Z11x 5G (Eclipse Black, 8GB RAM, 256GB Storage)",
+      "variant": "8GB/256GB / Black",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Iqoo smartphone (8GB RAM, 256GB storage, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/618IOq-RikL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 34999.0,
+          "original_price": 56999.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B07WXRR2VH",
+          "checked_at": "2026-12-08T13:11:36.324138+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:11:36.360125+00:00"
+    },
+    "amz_B0H1JD62J1": {
+      "id": "amz_B0H1JD62J1",
+      "title": "iQOO Z10 Lite 5G (Titanium Blue 2026, 4GB RAM, 128GB Storage) | Dimensity 6300 5G Processor | 50MP Sony AI Camera | 6000 mAh Battery | IP64 Rated & Military Grade Shock-Resistance*",
+      "brand": "Iqoo",
+      "model": "iQOO Z10 Lite 5G (Titanium Blue 2026, 4GB RAM, 128GB Storage) | Dimensity 6300 5G Processor | 50MP Sony AI Camera | 6000 mAh Battery | IP64 Rated & Military Grade Shock-Resistance*",
+      "variant": "4GB/128GB / Blue",
+      "category": "smartphone",
+      "is_accessory": false,
+      "description": "Iqoo smartphone (4GB RAM, 128GB storage, Blue) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/613RKG4NCgL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 18999.0,
+          "original_price": 28999.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0H1JD62J1",
+          "checked_at": "2026-12-08T13:11:36.324138+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:11:36.360125+00:00"
+    },
+    "mkt_catalogid:171004961709346893,productid:18088553710078758639,gpcid:166627121119481402,headlineOfferDocid:4803829049904262306,rds:PC_166627121119481402|PROD_PC_166627121119481402,imageDocid:3730752244222109404,mid:576462898602156589,pvt:hg,pvf:": {
+      "id": "mkt_catalogid:171004961709346893,productid:18088553710078758639,gpcid:166627121119481402,headlineOfferDocid:4803829049904262306,rds:PC_166627121119481402|PROD_PC_166627121119481402,imageDocid:3730752244222109404,mid:576462898602156589,pvt:hg,pvf:",
+      "title": "Apple AirPods Pro 3",
+      "brand": "Apple",
+      "model": "Apple AirPods Pro 3",
+      "variant": "Standard",
+      "category": "audio",
+      "is_accessory": false,
+      "description": "Apple audio device compared across verified marketplace offers.",
+      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ2dGLwWu66oE1DgAxo4fq-iC8Mp7wVYz_hkvqili-te0Be90z7k4P4NbFQko6aGrLljVyiiEwE6bXJ6Xp5TUVARp-DfHGjbQ",
+      "offers": [
+        {
+          "marketplace": "Desertcart",
+          "price": 36905.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=airpods%20of%20bots&prds=catalogid:171004961709346893,productid:18088553710078758639,gpcid:166627121119481402,headlineOfferDocid:4803829049904262306,rds:PC_166627121119481402|PROD_PC_166627121119481402,imageDocid:3730752244222109404,mid:576462898602156589,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:12:41.518805+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Ubuy",
+          "price": 12922.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=airpods%20of%20bots&prds=catalogid:171004961709346893,productid:18088553710078758639,gpcid:166627121119481402,headlineOfferDocid:14479660244758663363,rds:PC_166627121119481402|PROD_PC_166627121119481402,imageDocid:3730752244222109404,mid:576462898602156589,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:12:41.518805+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:12:41.554710+00:00"
+    },
+    "mkt_catalogid:12526807206084601691,productid:12183161946065933644,gpcid:2497894840990218150,headlineOfferDocid:6100965349509870210,rds:PC_2497894840990218150|PROD_PC_2497894840990218150,imageDocid:9823786030224099304,mid:576462562560271421,pvt:hg,pvf:": {
+      "id": "mkt_catalogid:12526807206084601691,productid:12183161946065933644,gpcid:2497894840990218150,headlineOfferDocid:6100965349509870210,rds:PC_2497894840990218150|PROD_PC_2497894840990218150,imageDocid:9823786030224099304,mid:576462562560271421,pvt:hg,pvf:",
+      "title": "Asus TUF Gaming A15",
+      "brand": "Asus",
+      "model": "Asus TUF Gaming A15",
+      "variant": "Standard",
+      "category": "gaming_laptop",
+      "is_accessory": false,
+      "description": "Asus gaming laptop compared across verified marketplace offers.",
+      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRcExTuWn4Le_cFCoJpdRHBfcwaDPtdB5kcHmxGIMcfpbzWIWno1aGlTrHQFsJ39BFu2GRAaKRLbS9WWHcmcwJw9dk_N5Br0A",
+      "offers": [
+        {
+          "marketplace": "Flipkart",
+          "price": 99758.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:12526807206084601691,productid:12183161946065933644,gpcid:2497894840990218150,headlineOfferDocid:6100965349509870210,rds:PC_2497894840990218150|PROD_PC_2497894840990218150,imageDocid:9823786030224099304,mid:576462562560271421,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Flipkart",
+          "price": 94990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:12526807206084601691,productid:12183161946065933644,gpcid:2497894840990218150,headlineOfferDocid:2368767185374217215,rds:PC_2497894840990218150|PROD_PC_2497894840990218150,imageDocid:9823786030224099304,mid:576462562560271421,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 106990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:3776765167973680371,productid:2359131460899223779,gpcid:46064284008328535,headlineOfferDocid:12799873617603522769,rds:,imageDocid:7356069324209492725,mid:576462912620736214,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 94990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:13439937891205425503,productid:6457170542494051817,gpcid:,headlineOfferDocid:17332674893785662610,rds:,imageDocid:6137894966678823105,mid:,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Flipkart",
+          "price": 109170.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:4203770959151730419,productid:14198594633774489436,gpcid:6321606706608422468,headlineOfferDocid:17241038932085172507,rds:,imageDocid:6622277920610383080,mid:576462913300889341,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 126990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:4203770959151730419,productid:14198594633774489436,gpcid:6321606706608422468,headlineOfferDocid:8156280255084658776,rds:,imageDocid:6622277920610383080,mid:576462913300889341,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "GameLoot",
+          "price": 69000.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:16677494635320080902,productid:13582347686901938091,gpcid:1728564773332904732,headlineOfferDocid:12729014671424724676,rds:PC_12397699586198424808|PROD_PC_12397699586198424808,imageDocid:740550766905432549,mid:576462563902099314,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 104990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:4203770959151730419,productid:14198594633774489436,gpcid:6321606706608422468,headlineOfferDocid:9568092091741985769,rds:,imageDocid:6622277920610383080,mid:576462913300889341,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 124990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:4203770959151730419,productid:14198594633774489436,gpcid:6321606706608422468,headlineOfferDocid:2773138410402275058,rds:,imageDocid:6622277920610383080,mid:576462913300889341,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Flipkart",
+          "price": 105000.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:2489900774200054780,productid:4479196050830475699,gpcid:9735353729143461417,headlineOfferDocid:14909554772890135343,rds:PC_18270617908539929007|PROD_PC_18270617908539929007,imageDocid:13758440649611788221,mid:576462576509106480,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 94990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:15417172608045154666,productid:3983187603869467643,gpcid:,headlineOfferDocid:17357535501410839137,rds:,imageDocid:8559815726750971748,mid:,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "GameLoot",
+          "price": 30000.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:12458542960780056379,productid:10136122692585456148,gpcid:8895044314190455214,headlineOfferDocid:12834788666523909559,rds:PC_8895044314190455214|PROD_PC_8895044314190455214,imageDocid:3777271994843511569,mid:576462871523739848,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "ASUS eshop IN",
+          "price": 94990.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:4203770959151730419,productid:14198594633774489436,gpcid:6321606706608422468,headlineOfferDocid:10563086888208880751,rds:,imageDocid:6622277920610383080,mid:576462913300889341,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 91870.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:3776765167973680371,productid:2359131460899223779,gpcid:46064284008328535,headlineOfferDocid:6260746381282532168,rds:,imageDocid:7356069324209492725,mid:576462912620736214,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Flipkart",
+          "price": 99950.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:5157815756719364077,productid:11833443455219990270,gpcid:16747539172649435477,headlineOfferDocid:3747324086128692801,rds:PC_16747539172649435477|PROD_PC_16747539172649435477,imageDocid:6584063024504028637,mid:576462567148286711,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "BazarGPT",
+          "price": 57900.0,
+          "original_price": null,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.google.com/search?ibp=oshop&q=asus%20tuf%20a15&prds=catalogid:,productid:11952664470797488371,gpcid:,headlineOfferDocid:11952664470797488371,rds:PC_15137453637957667546|PROD_PC_15137453637957667546,imageDocid:3321771137188123662,mid:,pvt:hg,pvf:&gl=in&hl=en",
+          "checked_at": "2026-12-08T13:13:21.591479+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:13:21.879086+00:00"
+    },
+    "amz_B09B2DNZFG": {
+      "id": "amz_B09B2DNZFG",
+      "title": "ASUS TUF A15 (2026), AMD Ryzen 7 170,RTX 3050-4GB,16GB RAM (Upgradeable),512GB SSD,FHD, 15.6\"(39.6 cm),144Hz,Win 11,M365 Basic(1 Year),Office 24, Graphite Black, 2.3 Kg, FA506NCQ-HN007WS,Gaming Laptop",
+      "brand": "Asus",
+      "model": "ASUS TUF A15 (2026), AMD Ryzen 7 170,RTX 3050-4GB,16GB RAM (Upgradeable),512GB SSD,FHD, 15.6\"(39.6 cm),144Hz,Win 11,M365 Basic(1 Year),Office 24, Graphite Black, 2.3 Kg, FA506NCQ-HN007WS,Gaming Laptop",
+      "variant": "16GB / Black",
+      "category": "gaming_laptop",
+      "is_accessory": false,
+      "description": "Asus gaming laptop (16GB RAM, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/71ssAPVxQwL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 91870.0,
+          "original_price": 125000.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B09B2DNZFG",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 110990.0,
+          "original_price": 155990.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0H25X3W7F",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 92390.0,
+          "original_price": 145990.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0HGF5VNKT",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 94500.0,
+          "original_price": 125890.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B09B1SMVY9",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:13:21.879086+00:00"
+    },
+    "amz_B0HLSSC9LG": {
+      "id": "amz_B0HLSSC9LG",
+      "title": "ASUS TUF Gaming A15, Gaming Laptop, AMD Ryzen 7 155, RTX 3050 GPU (16GB/512GB/39.62 cms (15.6) FHD/Windows 11 Home) FA506NCG-HN443W",
+      "brand": "Asus",
+      "model": "ASUS TUF Gaming A15, Gaming Laptop, AMD Ryzen 7 155, RTX 3050 GPU (16GB/512GB/39.62 cms (15.6) FHD/Windows 11 Home) FA506NCG-HN443W",
+      "variant": "16GB/512GB",
+      "category": "gaming_laptop",
+      "is_accessory": false,
+      "description": "Asus gaming laptop (16GB RAM, 512GB storage) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/71Ns2zvEMCL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 91800.0,
+          "original_price": 149000.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0HLSSC9LG",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:13:21.879086+00:00"
+    },
+    "amz_B0FQ335QW6": {
+      "id": "amz_B0FQ335QW6",
+      "title": "ASUS TUF A15, AMD Ryzen 7 7445HS, Gaming Laptop(RTX 3050-4GB/75W TGP/16GB RAM/512GB SSD/FHD/15.6\"/144Hz/Backlit Keyboard/48Whrs/Win11/MS Office24/Graphite Black/2.3 Kg) FA506NCG-HN200WS",
+      "brand": "Asus",
+      "model": "ASUS TUF A15, AMD Ryzen 7 7445HS, Gaming Laptop(RTX 3050-4GB/75W TGP/16GB RAM/512GB SSD/FHD/15.6\"/144Hz/Backlit Keyboard/48Whrs/Win11/MS Office24/Graphite Black/2.3 Kg) FA506NCG-HN200WS",
+      "variant": "16GB / Black",
+      "category": "gaming_laptop",
+      "is_accessory": false,
+      "description": "Asus gaming laptop (16GB RAM, Black) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/71NNmJ0SE8L._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 92049.0,
+          "original_price": 148990.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0FQ335QW6",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 96400.0,
+          "original_price": 130000.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0D5DFR78J",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:13:21.879086+00:00"
+    },
+    "amz_B0DXF2M5S5": {
+      "id": "amz_B0DXF2M5S5",
+      "title": "ASUS TUF Gaming F16,Smartchoice,Intel Core 5 210H (i5-14th Gen),RTX 4050-6GB,140WTGP,16GB,512GB,FHD+,16\",144Hz,Win 11,M365 Basic(1Year),Office-24,Mecha Gray,2.20 Kg, FX677VU-RL055WS, Gaming Laptop",
+      "brand": "Asus",
+      "model": "ASUS TUF Gaming F16,Smartchoice,Intel Core 5 210H (i5-14th Gen),RTX 4050-6GB,140WTGP,16GB,512GB,FHD+,16\",144Hz,Win 11,M365 Basic(1Year),Office-24,Mecha Gray,2.20 Kg, FX677VU-RL055WS, Gaming Laptop",
+      "variant": "16GB / Grey",
+      "category": "gaming_laptop",
+      "is_accessory": false,
+      "description": "Asus gaming laptop (16GB storage, Grey) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/71SGw9JNMUL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 139990.0,
+          "original_price": 213990.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0DXF2M5S5",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:13:21.879086+00:00"
+    },
+    "amz_B0HCP5YK91": {
+      "id": "amz_B0HCP5YK91",
+      "title": "ASUS TUF F16 (2026),Intel Core 5 205H (Series 2),RTX 3050-6GB,16GB RAM (Upgradeable),512GB SSD,FHD+,16\"(40 cm),Win 11,M365 Basic(1Y),Office 2024,Mecha Gray,2.2 Kg,FX607VJR-TU325WS,Gaming Laptop",
+      "brand": "Asus",
+      "model": "ASUS TUF F16 (2026),Intel Core 5 205H (Series 2),RTX 3050-6GB,16GB RAM (Upgradeable),512GB SSD,FHD+,16\"(40 cm),Win 11,M365 Basic(1Y),Office 2024,Mecha Gray,2.2 Kg,FX607VJR-TU325WS,Gaming Laptop",
+      "variant": "16GB / Grey",
+      "category": "gaming_laptop",
+      "is_accessory": false,
+      "description": "Asus gaming laptop (16GB RAM, Grey) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/81ySjRV9JoL._AC_UY654_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 115990.0,
+          "original_price": 194990.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0HCP5YK91",
+          "checked_at": "2026-12-08T13:13:21.822443+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-08T13:13:21.879086+00:00"
+    },
+    "amz_B0BJ32VKB2": {
+      "id": "amz_B0BJ32VKB2",
+      "title": "Bare Anatomy Anti-Hair Fall Shampoo | Sulphate & Paraben Free | 250 ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Anti-Hair Fall Shampoo | Sulphate & Paraben Free | 250 ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/41Xc++dNUSL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 469.0,
+          "original_price": 484.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0BJ32VKB2",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 249.0,
+          "original_price": 299.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0DP5118T6",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0DK6W7RPS": {
+      "id": "amz_B0DK6W7RPS",
+      "title": "Bare Anatomy Nature x Science Rosemary Water Spray with Rice Water | 200 ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Nature x Science Rosemary Water Spray with Rice Water | 200 ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/51PPWO9ngzL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 359.0,
+          "original_price": 399.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0DK6W7RPS",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B09TPT3S5C": {
+      "id": "amz_B09TPT3S5C",
+      "title": "Bare Anatomy Ultra Smoothing Shampoo for Dry and Frizzy Hair | 250ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Ultra Smoothing Shampoo for Dry and Frizzy Hair | 250ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/413OQBGd9xL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 519.0,
+          "original_price": 529.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B09TPT3S5C",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0F5BLYYCN": {
+      "id": "amz_B0F5BLYYCN",
+      "title": "Bare Anatomy Anti-Dandruff Shampoo | Up To 100% Dandruff Reduction | 100 ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Anti-Dandruff Shampoo | Up To 100% Dandruff Reduction | 100 ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/41aY2ihjX6L._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 249.0,
+          "original_price": 265.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0F5BLYYCN",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 469.0,
+          "original_price": 484.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0BJZXKH12",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0HKN6444R": {
+      "id": "amz_B0HKN6444R",
+      "title": "Bare Anatomy Ultra Smoothing Shampoo & Hair Mask Combo | 100ml + 250g",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Ultra Smoothing Shampoo & Hair Mask Combo | 100ml + 250g",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/517vRRkRSOL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 727.2,
+          "original_price": 1010.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0HKN6444R",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0CT5FKBR7": {
+      "id": "amz_B0CT5FKBR7",
+      "title": "Bare Anatomy Advanced Hair Growth Serum | Women & Men | 30ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Advanced Hair Growth Serum | Women & Men | 30ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/613Y+PylPPL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 747.0,
+          "original_price": 849.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0CT5FKBR7",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        },
+        {
+          "marketplace": "Amazon",
+          "price": 629.0,
+          "original_price": 649.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0FTSBJGMK",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B09WVC165B": {
+      "id": "amz_B09WVC165B",
+      "title": "Bare Anatomy Volumizing Shampoo | Voluminous Hair Upto 24 Hours - 250 ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Volumizing Shampoo | Voluminous Hair Upto 24 Hours - 250 ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/41j4k5UG2rL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 449.0,
+          "original_price": 529.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B09WVC165B",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0F2N49ND4": {
+      "id": "amz_B0F2N49ND4",
+      "title": "Bare Anatomy Advanced Anti-Grey Serum | | Reduces Hair Greying | 50ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Advanced Anti-Grey Serum | | Reduces Hair Greying | 50ml",
+      "variant": "Grey",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Electronic product (Grey) compared across verified marketplace offers.",
+      "image": "https://m.media-amazon.com/images/I/61Bg0IeEK-L._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 649.0,
+          "original_price": 749.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0F2N49ND4",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0C31QR25M": {
+      "id": "amz_B0C31QR25M",
+      "title": "Bare Anatomy Junior Gentle Cleansing Shampoo For Kids 1-12 Years | 250 ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Junior Gentle Cleansing Shampoo For Kids 1-12 Years | 250 ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/41DpJ7QMLbL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 339.0,
+          "original_price": 355.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0C31QR25M",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0H4HDG7P4": {
+      "id": "amz_B0H4HDG7P4",
+      "title": "Bare Anatomy Anti Dandruff Shampoo & Conditioner Combo | 250 ml + 175 g",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Anti Dandruff Shampoo & Conditioner Combo | 250 ml + 175 g",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/51J+MUMj5GL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 767.7,
+          "original_price": 903.0,
+          "shipping": 0.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0H4HDG7P4",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0F88P5DX7": {
+      "id": "amz_B0F88P5DX7",
+      "title": "Bare Anatomy Oil Control Shampoo | Reduces Excess Oil by Up to 100% | 236ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Oil Control Shampoo | Reduces Excess Oil by Up to 100% | 236ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/41xw9xxbUXL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 455.0,
+          "original_price": 467.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0F88P5DX7",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
+    },
+    "amz_B0GKG9T5YP": {
+      "id": "amz_B0GKG9T5YP",
+      "title": "Bare Anatomy Nature x Science Hair Fall Control Spray | 200ml",
+      "brand": "Marketplace",
+      "model": "Bare Anatomy Nature x Science Hair Fall Control Spray | 200ml",
+      "variant": "Standard",
+      "category": "electronics",
+      "is_accessory": false,
+      "description": "Product listing aggregated from verified marketplace offers. Review full specifications on the store page.",
+      "image": "https://m.media-amazon.com/images/I/51EzWY1PyVL._AC_UL960_FMwebp_QL65_.jpg",
+      "offers": [
+        {
+          "marketplace": "Amazon",
+          "price": 319.0,
+          "original_price": 399.0,
+          "shipping": 40.0,
+          "in_stock": true,
+          "url": "https://www.amazon.in/dp/B0GKG9T5YP",
+          "checked_at": "2026-12-09T06:36:40.689481+00:00",
+          "is_live": true
+        }
+      ],
+      "is_live": true,
+      "updated_at": "2026-12-09T06:36:40.768624+00:00"
     }
   },
-  "history": {},
+  "history": {
+    "p1": [
+      {
+        "timestamp": "2026-12-03T13:59:47.540793+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      },
+      {
+        "timestamp": "2026-12-05T07:29:47.925666+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      },
+      {
+        "timestamp": "2026-12-07T16:33:29.018920+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      },
+      {
+        "timestamp": "2026-12-08T07:47:38.022504+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      }
+    ],
+    "amz_B0HCB97YK5": [
+      {
+        "timestamp": "2026-12-08T13:11:48.246242+00:00",
+        "marketplace": "Amazon",
+        "price": 53999.0,
+        "shipping": 0.0,
+        "total": 53999.0
+      }
+    ],
+    "amz_B09B2DNZFG": [
+      {
+        "timestamp": "2026-12-08T13:13:29.802269+00:00",
+        "marketplace": "Amazon",
+        "price": 91870.0,
+        "shipping": 0.0,
+        "total": 91870.0
+      }
+    ],
+    "mkt_catalogid:12768653927672354796,productid:17290598997503985147,gpcid:6601648695432433635,headlineOfferDocid:18287397942326346422,rds:PC_6601648695432433635|PROD_PC_6601648695432433635,imageDocid:18226390561544156276,mid:576462758755759090,pvt:hg,pvf:": [
+      {
+        "timestamp": "2026-12-09T06:36:14.881408+00:00",
+        "marketplace": "Cashify",
+        "price": 45999.0,
+        "shipping": 0.0,
+        "total": 45999.0
+      }
+    ],
+    "amz_B0F5BLYYCN": [
+      {
+        "timestamp": "2026-12-09T06:36:45.311533+00:00",
+        "marketplace": "Amazon",
+        "price": 249.0,
+        "shipping": 40.0,
+        "total": 289.0
+      }
+    ]
+  },
   "wishlist": [],
-  "alerts": []
+  "alerts": [
+    {
+      "email": "wadhwaniom79@gmail.com",
+      "product_id": "amz_B09B2DNZFG",
+      "product_title": "ASUS TUF A15 (2026), AMD Ryzen 7 170,RTX 3050-4GB,16GB RAM (Upgradeable),512GB SSD,FHD, 15.6\"(39.6 cm),144Hz,Win 11,M365 Basic(1 Year),Office 24, Graphite Black, 2.3 Kg, FA506NCQ-HN007WS,Gaming Laptop",
+      "initial_price": 91870.0,
+      "created_at": "2026-12-08T13:14:21.745211+00:00",
+      "active": true
+    }
+  ]
 }

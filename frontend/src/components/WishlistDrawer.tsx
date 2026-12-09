@@ -44,8 +44,8 @@ export default function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps)
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+    <div className="pw-backdrop-in fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-sm">
+      <div className="pw-drawer-in relative flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
           <div className="flex items-center gap-2">

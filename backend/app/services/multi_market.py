@@ -6,8 +6,21 @@ import httpx
 
 from ..config import settings
 from .product_matcher import extract_specs
+from .product_classifier import classify_product, infer_brand, build_verified_description
+from .search_cache import marketplace_circuit_breaker
 
 logger = logging.getLogger("pricewise.multi_market")
+
+_HTTP_TIMEOUT = httpx.Timeout(12.0, connect=3.5)
+_HTTP_LIMITS = httpx.Limits(max_keepalive_connections=10, max_connections=20)
+_shared_client: Optional[httpx.Client] = None
+
+
+def _get_client() -> httpx.Client:
+    global _shared_client
+    if _shared_client is None or _shared_client.is_closed:
+        _shared_client = httpx.Client(timeout=_HTTP_TIMEOUT, limits=_HTTP_LIMITS)
+    return _shared_client
 
 
 class MultiMarketService:
@@ -45,7 +58,7 @@ class MultiMarketService:
         except ValueError:
             return None
 
-    def search(self, query: str, max_results: int = 8) -> List[Dict[str, Any]]:
+    def search(self, query: str, max_results: int = 16, page: int = 1) -> List[Dict[str, Any]]:
         """
         Search live Indian e-commerce stores.
         """
@@ -62,22 +75,38 @@ class MultiMarketService:
             "q": query,
             "country": "in",
             "language": "en",
+            "page": str(max(1, page)),
             "limit": str(max_results),
         }
 
         try:
-            with httpx.Client(timeout=15.0) as client:
-                response = client.get(self.BASE_URL, headers=headers, params=params)
+            client = _get_client()
+            response = client.get(self.BASE_URL, headers=headers, params=params)
 
-                if response.status_code != 200:
-                    logger.warning(f"Multi-Market search status {response.status_code}: {response.text[:150]}")
-                    return []
+            if response.status_code in (401, 403):
+                logger.warning(f"Multi-Market auth error {response.status_code}")
+                marketplace_circuit_breaker.record_auth_error("multi_market")
+                return []
+            if response.status_code == 429:
+                logger.warning(f"Multi-Market search status 429: {response.text[:150]}")
+                is_monthly = "monthly" in response.text.lower() or "quota" in response.text.lower()
+                marketplace_circuit_breaker.record_rate_limit(
+                    "multi_market",
+                    cooldown_seconds=300.0 if is_monthly else 60.0,
+                )
+                return []
+            if response.status_code != 200:
+                logger.warning(f"Multi-Market search status {response.status_code}: {response.text[:150]}")
+                marketplace_circuit_breaker.record_failure("multi_market")
+                return []
 
-                data = response.json()
-                return self._parse_response(data, max_results)
+            marketplace_circuit_breaker.record_success("multi_market")
+            data = response.json()
+            return self._parse_response(data, max_results)
 
         except Exception as e:
             logger.error(f"Multi-Market search error: {e}")
+            marketplace_circuit_breaker.record_failure("multi_market")
             return []
 
     def _parse_response(self, data: Dict[str, Any], max_results: int) -> List[Dict[str, Any]]:
@@ -123,7 +152,8 @@ class MultiMarketService:
 
             # Specs
             specs = extract_specs(title)
-            brand = specs.get("brand") or "Product"
+            brand = specs.get("brand") or infer_brand(title) or "Marketplace"
+            classification_info = classify_product(title, price=price)
             variant_parts = []
             if specs.get("ram") and specs.get("storage"):
                 variant_parts.append(f"{specs['ram'].upper()}/{specs['storage'].upper()}")
@@ -147,6 +177,21 @@ class MultiMarketService:
             }
 
             prod_id = item.get("product_id") or f"multi_{len(products)+1}"
+            raw_desc = item.get("product_description") or item.get("description")
+            if not raw_desc and isinstance(item.get("product_attributes"), dict):
+                attrs = [f"{k}: {v}" for k, v in list(item["product_attributes"].items())[:5] if k and v]
+                if attrs:
+                    raw_desc = " • ".join(attrs)
+
+            verified_desc = build_verified_description(
+                title=title,
+                raw_description=raw_desc,
+                variant=variant_str,
+                brand=brand,
+                specs=specs,
+                price=price,
+                category_hint=classification_info["category"],
+            )
 
             products.append({
                 "id": f"mkt_{prod_id}",
@@ -154,6 +199,10 @@ class MultiMarketService:
                 "brand": brand.capitalize(),
                 "model": title,
                 "variant": variant_str,
+                "category": classification_info["category"],
+                "is_accessory": classification_info["is_accessory"],
+                "accessory_type": classification_info["accessory_type"],
+                "description": verified_desc,
                 "image": image_url,
                 "offers": [offer],
                 "is_live": True,

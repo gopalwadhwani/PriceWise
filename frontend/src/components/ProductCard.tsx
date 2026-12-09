@@ -5,11 +5,13 @@ import { formatINR, type Product } from "../data/products";
 
 interface ProductCardProps {
   product: Product;
+  index?: number;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, index = 0 }: ProductCardProps) {
   const navigate = useNavigate();
   const [isSaved, setIsSaved] = useState(false);
+  const [heartAnimating, setHeartAnimating] = useState(false);
 
   useEffect(() => {
     // Check if item is currently in localStorage wishlist
@@ -23,6 +25,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   const toggleWishlist = async (e: React.MouseEvent) => {
     e.stopPropagation();
+    setHeartAnimating(true);
+    window.setTimeout(() => setHeartAnimating(false), 380);
     try {
       const saved = JSON.parse(localStorage.getItem("pricewise_wishlist") || "[]");
       let updated;
@@ -55,7 +59,10 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="product-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/50 animate-fade-up">
+    <article
+      style={{ animationDelay: `${Math.min(index, 7) * 45}ms` }}
+      className="product-card pw-card-enter group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/50"
+    >
       {/* Product Image */}
       <div className="relative flex h-52 items-center justify-center bg-slate-50/70 p-5 overflow-hidden">
         {product.discount > 0 && (
@@ -67,7 +74,9 @@ export default function ProductCard({ product }: ProductCardProps) {
         <button
           onClick={toggleWishlist}
           title={isSaved ? "Remove from Watchlist" : "Save to Watchlist"}
-          className={`absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border transition ${
+          className={`absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border transition hover:scale-110 ${
+            heartAnimating ? "pw-heart-pop" : ""
+          } ${
             isSaved
               ? "border-red-200 bg-red-50 text-red-500 shadow-sm"
               : "border-slate-200 bg-white/90 text-slate-400 hover:border-red-200 hover:text-red-500"
@@ -133,10 +142,10 @@ export default function ProductCard({ product }: ProductCardProps) {
           <button
             type="button"
             onClick={handleCompare}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 py-3 text-sm font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white"
+            className="group/btn mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 py-3 text-sm font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white"
           >
             Compare prices
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={16} className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </button>
         </div>
       </div>

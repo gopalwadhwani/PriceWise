@@ -75,6 +75,63 @@ a {
    Subtle E-Commerce Animations
 ============================== */
 
+@keyframes pwSplashLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pwSplashWordIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pwSplashSweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pwNavEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pwSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes subtleFadeUp {
   from {
     opacity: 0;
@@ -86,21 +143,150 @@ a {
   }
 }
 
+@keyframes pwPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes softScale {
   0% {
-    transform: scale(0.98);
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pwBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pwDrawerIn {
+  from {
+    opacity: 0.7;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pwHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(0.92);
   }
   100% {
     transform: scale(1);
   }
 }
 
-.animate-fade-up {
-  animation: subtleFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes pwBlobFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12px, -14px) scale(1.04);
+  }
 }
 
-.animate-soft-scale {
-  animation: softScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.pw-splash-logo {
+  animation: pwSplashLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pw-splash-word {
+  animation: pwSplashWordIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.pw-splash-subtitle {
+  animation: subtleFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.pw-splash-bar {
+  transform-origin: left center;
+  animation: pwSplashSweep 0.85s cubic-bezier(0.4, 0, 0.2, 1) 0.18s both;
+}
+
+.pw-nav-enter {
+  animation: pwNavEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pw-slide-down {
+  animation: pwSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up,
+.pw-fade-up {
+  animation: subtleFadeUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pw-card-enter {
+  animation: subtleFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pw-page-enter {
+  animation: pwPageEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-soft-scale,
+.pw-modal-in,
+.pw-price-reveal {
+  animation: softScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pw-backdrop-in {
+  animation: pwBackdropIn 0.2s ease-out both;
+}
+
+.pw-drawer-in {
+  animation: pwDrawerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pw-heart-pop {
+  animation: pwHeartPop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pw-blob-float {
+  animation: pwBlobFloat 9s ease-in-out infinite;
+}
+
+.pw-blob-float-slow {
+  animation: pwBlobFloat 13s ease-in-out infinite reverse;
+}
+
+.pw-delay-1 {
+  animation-delay: 80ms;
+}
+
+.pw-delay-2 {
+  animation-delay: 160ms;
+}
+
+.pw-delay-3 {
+  animation-delay: 240ms;
+}
+
+.pw-delay-4 {
+  animation-delay: 320ms;
 }
 
 /* Subtle image scale on hover (like Amazon/Flipkart card hover) */
@@ -119,4 +305,43 @@ button, a {
 
 button:active {
   transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pw-splash-logo,
+  .pw-splash-word,
+  .pw-splash-subtitle,
+  .pw-splash-bar,
+  .pw-nav-enter,
+  .pw-slide-down,
+  .animate-fade-up,
+  .pw-fade-up,
+  .pw-card-enter,
+  .pw-page-enter,
+  .animate-soft-scale,
+  .pw-modal-in,
+  .pw-price-reveal,
+  .pw-backdrop-in,
+  .pw-drawer-in,
+  .pw-heart-pop,
+  .pw-blob-float,
+  .pw-blob-float-slow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .product-card-img,
+  button,
+  a {
+    transition: none !important;
+  }
+
+  button:active,
+  .product-card:hover .product-card-img {
+    transform: none !important;
+  }
 }

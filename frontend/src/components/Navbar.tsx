@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
+      <header className="pw-nav-enter sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="/" className="flex items-center gap-2">
             <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-blue-600 text-lg sm:text-xl font-bold text-white shadow-sm">
@@ -52,7 +52,10 @@ export default function Navbar() {
               <Heart size={14} className="text-red-500 fill-red-500" />
               <span className="hidden xs:inline">Watchlist</span>
               {wishlistCount > 0 && (
-                <span className="rounded-full bg-red-500 px-1.5 py-0.2 text-[10px] text-white">
+                <span
+                  key={wishlistCount}
+                  className="pw-heart-pop rounded-full bg-red-500 px-1.5 py-0.2 text-[10px] text-white"
+                >
                   {wishlistCount}
                 </span>
               )}
@@ -70,7 +73,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Dropdown */}
         {isMobileMenuOpen && (
-          <div className="border-b border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden animate-in slide-in-from-top-2 duration-150">
+          <div className="pw-slide-down border-b border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden">
             <div className="flex flex-col gap-3 text-sm font-semibold text-slate-700">
               <a
                 href="/"

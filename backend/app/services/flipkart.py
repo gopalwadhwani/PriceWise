@@ -4,8 +4,22 @@ from datetime import datetime, timezone
 import httpx
 
 from ..config import settings
+from .product_matcher import extract_specs
+from .product_classifier import classify_product, infer_brand, build_verified_description
+from .search_cache import marketplace_circuit_breaker
 
 logger = logging.getLogger("pricewise.flipkart")
+
+_HTTP_TIMEOUT = httpx.Timeout(6.5, connect=2.5)
+_HTTP_LIMITS = httpx.Limits(max_keepalive_connections=10, max_connections=20)
+_shared_client: Optional[httpx.Client] = None
+
+
+def _get_client() -> httpx.Client:
+    global _shared_client
+    if _shared_client is None or _shared_client.is_closed:
+        _shared_client = httpx.Client(timeout=_HTTP_TIMEOUT, limits=_HTTP_LIMITS)
+    return _shared_client
 
 
 class FlipkartService:
@@ -65,27 +79,33 @@ class FlipkartService:
         }
 
         try:
-            with httpx.Client(timeout=10.0) as client:
-                response = client.get(self.BASE_URL, headers=headers, params=params)
+            client = _get_client()
+            response = client.get(self.BASE_URL, headers=headers, params=params)
 
-                if response.status_code == 401 or response.status_code == 403:
-                    logger.error("Flipkart API authentication failed. Verify affiliate credentials.")
-                    return []
-                elif response.status_code == 429:
-                    logger.warning("Flipkart API rate limit reached. Returning cached or fallback results.")
-                    return []
-                elif response.status_code != 200:
-                    logger.error(f"Flipkart API returned unexpected status {response.status_code}: {response.text[:200]}")
-                    return []
+            if response.status_code == 401 or response.status_code == 403:
+                logger.error("Flipkart API authentication failed. Verify affiliate credentials.")
+                marketplace_circuit_breaker.record_auth_error("flipkart")
+                return []
+            elif response.status_code == 429:
+                logger.warning("Flipkart API rate limit reached. Returning cached or fallback results.")
+                marketplace_circuit_breaker.record_rate_limit("flipkart")
+                return []
+            elif response.status_code != 200:
+                logger.error(f"Flipkart API returned unexpected status {response.status_code}: {response.text[:200]}")
+                marketplace_circuit_breaker.record_failure("flipkart")
+                return []
 
-                data = response.json()
-                return self._parse_response(data)
+            marketplace_circuit_breaker.record_success("flipkart")
+            data = response.json()
+            return self._parse_response(data)
 
         except httpx.RequestError as e:
             logger.error(f"Flipkart network request failed: {e}")
+            marketplace_circuit_breaker.record_failure("flipkart")
             return []
         except Exception as e:
             logger.error(f"Flipkart API processing error: {e}", exc_info=True)
+            marketplace_circuit_breaker.record_failure("flipkart")
             return []
 
     def _parse_response(self, data: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -141,13 +161,25 @@ class FlipkartService:
                     shipping = rate  # 0.0 = free, positive = paid, None = unknown
 
             product_url = base_info.get("productUrl", "#")
-            brand = base_info.get("productBrand", "")
+            brand = base_info.get("productBrand", "") or infer_brand(title) or "Flipkart"
             attributes = base_info.get("attributes", {})
             color = attributes.get("color")
             storage = attributes.get("storage")
+            specs = extract_specs(title)
+            classification_info = classify_product(title, price=float(price) if price else None)
 
             variant_parts = [p for p in [color, storage] if p]
             variant_str = " / ".join(variant_parts) if variant_parts else "Standard"
+
+            verified_desc = build_verified_description(
+                title=title,
+                raw_description=base_info.get("productDescription"),
+                variant=variant_str,
+                brand=brand,
+                specs=specs,
+                price=float(price) if price else None,
+                category_hint=classification_info["category"],
+            )
 
             offer = {
                 "marketplace": "Flipkart",
@@ -163,9 +195,13 @@ class FlipkartService:
             products.append({
                 "id": f"fk_{product_id}",
                 "title": title,
-                "brand": brand or "Flipkart",
+                "brand": brand,
                 "model": title,
                 "variant": variant_str,
+                "category": classification_info["category"],
+                "is_accessory": classification_info["is_accessory"],
+                "accessory_type": classification_info["accessory_type"],
+                "description": verified_desc,
                 "image": image_url,
                 "offers": [offer],
                 "is_live": True,

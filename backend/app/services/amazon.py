@@ -8,8 +8,20 @@ import httpx
 
 from ..config import settings
 from .product_matcher import extract_specs
+from .search_cache import marketplace_circuit_breaker
 
 logger = logging.getLogger("pricewise.amazon")
+
+_HTTP_TIMEOUT = httpx.Timeout(6.5, connect=2.5)
+_HTTP_LIMITS = httpx.Limits(max_keepalive_connections=10, max_connections=20)
+_shared_client: Optional[httpx.Client] = None
+
+
+def _get_client() -> httpx.Client:
+    global _shared_client
+    if _shared_client is None or _shared_client.is_closed:
+        _shared_client = httpx.Client(timeout=_HTTP_TIMEOUT, limits=_HTTP_LIMITS)
+    return _shared_client
 
 
 class AmazonService:
@@ -152,27 +164,33 @@ class AmazonService:
         }
 
         try:
-            with httpx.Client(timeout=10.0) as client:
-                response = client.post(endpoint, headers=headers, content=request_body)
+            client = _get_client()
+            response = client.post(endpoint, headers=headers, content=request_body)
 
-                if response.status_code == 401 or response.status_code == 403:
-                    logger.error("Amazon PA-API authentication failed. Verify Access Key, Secret Key and Associate Tag.")
-                    return []
-                elif response.status_code == 429:
-                    logger.warning("Amazon PA-API rate limit exceeded.")
-                    return []
-                elif response.status_code != 200:
-                    logger.error(f"Amazon PA-API error {response.status_code}: {response.text[:200]}")
-                    return []
+            if response.status_code == 401 or response.status_code == 403:
+                logger.error("Amazon PA-API authentication failed. Verify Access Key, Secret Key and Associate Tag.")
+                marketplace_circuit_breaker.record_auth_error("amazon_pa")
+                return []
+            elif response.status_code == 429:
+                logger.warning("Amazon PA-API rate limit exceeded.")
+                marketplace_circuit_breaker.record_rate_limit("amazon_pa")
+                return []
+            elif response.status_code != 200:
+                logger.error(f"Amazon PA-API error {response.status_code}: {response.text[:200]}")
+                marketplace_circuit_breaker.record_failure("amazon_pa")
+                return []
 
-                data = response.json()
-                return self._parse_response(data)
+            marketplace_circuit_breaker.record_success("amazon_pa")
+            data = response.json()
+            return self._parse_response(data)
 
         except httpx.RequestError as e:
             logger.error(f"Amazon PA-API network error: {e}")
+            marketplace_circuit_breaker.record_failure("amazon_pa")
             return []
         except Exception as e:
             logger.error(f"Amazon PA-API processing error: {e}", exc_info=True)
+            marketplace_circuit_breaker.record_failure("amazon_pa")
             return []
 
     def _parse_response(self, data: Dict[str, Any]) -> List[Dict[str, Any]]:

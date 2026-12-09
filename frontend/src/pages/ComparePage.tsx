@@ -186,7 +186,7 @@ export default function ComparePage() {
         </div>
 
         {/* Product Information */}
-        <section className="mt-10 grid gap-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 md:grid-cols-[280px_1fr]">
+        <section className="pw-fade-up mt-10 grid gap-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 md:grid-cols-[280px_1fr]">
           <div className="flex h-72 items-center justify-center rounded-2xl bg-slate-50 p-6">
             <img
               src={displayImage}
@@ -200,6 +200,12 @@ export default function ComparePage() {
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold capitalize text-blue-600">
                 {comparison?.brand ?? product.category}
               </span>
+
+              {(comparison?.is_accessory ?? product.isAccessory) && (
+                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 border border-amber-200">
+                  Accessory
+                </span>
+              )}
 
               {comparison?.is_sample_data === false ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
@@ -223,12 +229,21 @@ export default function ComparePage() {
               </p>
             )}
 
+            {(comparison?.description ?? product.description) && (
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                {comparison?.description ?? product.description}
+              </p>
+            )}
+
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-100 pt-5">
               <div>
                 <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">
                   Lowest Comparable Total Price
                 </p>
-                <p className="mt-1 text-3xl font-bold text-slate-900">
+                <p
+                  key={loading ? "loading" : String(lowestPrice ?? "none")}
+                  className="pw-price-reveal mt-1 text-3xl font-bold text-slate-900"
+                >
                   {loading
                     ? "Loading..."
                     : lowestPrice !== null
@@ -356,7 +371,8 @@ export default function ComparePage() {
                 return (
                   <article
                     key={`${offer.marketplace}-${index}`}
-                    className={`rounded-2xl border bg-white p-6 transition duration-200 hover:shadow-md ${
+                    style={{ animationDelay: `${Math.min(index, 6) * 55}ms` }}
+                    className={`pw-card-enter rounded-2xl border bg-white p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
                       isBest
                         ? "border-emerald-400 ring-2 ring-emerald-100 bg-emerald-50/20"
                         : "border-slate-200"

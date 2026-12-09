@@ -6,8 +6,21 @@ import httpx
 
 from ..config import settings
 from .product_matcher import extract_specs
+from .product_classifier import classify_product, infer_brand, build_verified_description
+from .search_cache import marketplace_circuit_breaker
 
 logger = logging.getLogger("pricewise.rapid_amazon")
+
+_HTTP_TIMEOUT = httpx.Timeout(12.0, connect=3.5)
+_HTTP_LIMITS = httpx.Limits(max_keepalive_connections=10, max_connections=20)
+_shared_client: Optional[httpx.Client] = None
+
+
+def _get_client() -> httpx.Client:
+    global _shared_client
+    if _shared_client is None or _shared_client.is_closed:
+        _shared_client = httpx.Client(timeout=_HTTP_TIMEOUT, limits=_HTTP_LIMITS)
+    return _shared_client
 
 
 class RapidAmazonService:
@@ -54,7 +67,7 @@ class RapidAmazonService:
         except ValueError:
             return None
 
-    def search(self, query: str, max_results: int = 8) -> List[Dict[str, Any]]:
+    def search(self, query: str, max_results: int = 16, page: int = 1) -> List[Dict[str, Any]]:
         """
         Search live Amazon India for products matching the query.
         """
@@ -71,32 +84,42 @@ class RapidAmazonService:
         # Query specifically on Amazon.in (India marketplace)
         params = {
             "query": query,
-            "page": "1",
+            "page": str(max(1, page)),
             "country": "IN",
         }
 
         try:
-            with httpx.Client(timeout=12.0) as client:
-                response = client.get(self.BASE_URL, headers=headers, params=params)
+            client = _get_client()
+            response = client.get(self.BASE_URL, headers=headers, params=params)
 
-                if response.status_code == 401 or response.status_code == 403:
-                    logger.error("RapidAPI authentication failed. Check your RAPIDAPI_KEY.")
-                    return []
-                elif response.status_code == 429:
-                    logger.warning("RapidAPI rate limit reached.")
-                    return []
-                elif response.status_code != 200:
-                    logger.error(f"RapidAPI returned status {response.status_code}: {response.text[:200]}")
-                    return []
+            if response.status_code == 401 or response.status_code == 403:
+                logger.error("RapidAPI authentication failed. Check your RAPIDAPI_KEY.")
+                marketplace_circuit_breaker.record_auth_error("rapid_amazon")
+                return []
+            elif response.status_code == 429:
+                logger.warning("RapidAPI rate limit reached.")
+                is_monthly = "monthly" in response.text.lower() or "quota" in response.text.lower()
+                marketplace_circuit_breaker.record_rate_limit(
+                    "rapid_amazon",
+                    cooldown_seconds=300.0 if is_monthly else 60.0,
+                )
+                return []
+            elif response.status_code != 200:
+                logger.error(f"RapidAPI returned status {response.status_code}: {response.text[:200]}")
+                marketplace_circuit_breaker.record_failure("rapid_amazon")
+                return []
 
-                data = response.json()
-                return self._parse_response(data, max_results)
+            marketplace_circuit_breaker.record_success("rapid_amazon")
+            data = response.json()
+            return self._parse_response(data, max_results)
 
         except httpx.RequestError as e:
             logger.error(f"RapidAPI network request error: {e}")
+            marketplace_circuit_breaker.record_failure("rapid_amazon")
             return []
         except Exception as e:
             logger.error(f"RapidAPI unexpected error: {e}", exc_info=True)
+            marketplace_circuit_breaker.record_failure("rapid_amazon")
             return []
 
     def _parse_response(self, data: Dict[str, Any], max_results: int) -> List[Dict[str, Any]]:
@@ -135,7 +158,8 @@ class RapidAmazonService:
 
             # Specs & variant detection
             specs = extract_specs(title)
-            brand = specs.get("brand") or "Amazon"
+            brand = specs.get("brand") or infer_brand(title) or "Marketplace"
+            classification_info = classify_product(title, price=price)
             variant_parts = []
             if specs.get("ram") and specs.get("storage"):
                 variant_parts.append(f"{specs['ram'].upper()}/{specs['storage'].upper()}")
@@ -158,12 +182,31 @@ class RapidAmazonService:
                 "is_live": True,
             }
 
+            raw_desc = (
+                item.get("product_description")
+                or item.get("about_product")
+                or item.get("description")
+            )
+            verified_desc = build_verified_description(
+                title=title,
+                raw_description=raw_desc,
+                variant=variant_str,
+                brand=brand,
+                specs=specs,
+                price=price,
+                category_hint=classification_info["category"],
+            )
+
             products.append({
                 "id": f"amz_{asin}" if asin else f"amz_live_{len(products)+1}",
                 "title": title,
                 "brand": brand.capitalize(),
                 "model": title,
                 "variant": variant_str,
+                "category": classification_info["category"],
+                "is_accessory": classification_info["is_accessory"],
+                "accessory_type": classification_info["accessory_type"],
+                "description": verified_desc,
                 "image": image_url,
                 "offers": [offer],
                 "is_live": True,

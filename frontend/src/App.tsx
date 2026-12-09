@@ -7,6 +7,7 @@ import UploadSection from "./components/UploadSection";
 import TrendingProducts from "./components/TrendingProducts";
 import HowItWorks from "./components/HowItWorks";
 import Footer from "./components/Footer";
+import StartupSplash from "./components/StartupSplash";
 
 import ComparePage from "./pages/ComparePage";
 import type { Product } from "./data/products";
@@ -46,6 +47,10 @@ function HomePage() {
   const handleHeroSearch = (query: string) => {
     setInjectedProducts(null);
     setSearchQuery(query);
+    const element = document.getElementById("trending");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -73,14 +78,25 @@ function HomePage() {
   );
 }
 
-function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
+
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
+    <div key={location.pathname} className="pw-page-enter">
+      <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/compare" element={<ComparePage />} />
       </Routes>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <StartupSplash />
+      <ScrollToTop />
+      <AnimatedRoutes />
     </BrowserRouter>
   );
 }

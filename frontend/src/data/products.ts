@@ -8,6 +8,9 @@ export interface Product {
   platform: string;
   discount: number;
   variant?: string;
+  description?: string | null;
+  productType?: string | null;
+  isAccessory?: boolean;
   is_sample_data?: boolean;
   confidence?: number;
   offersCount?: number;
@@ -38,6 +41,9 @@ export interface BackendProduct {
   brand: string;
   model: string;
   variant: string;
+  category?: string | null;
+  is_accessory?: boolean;
+  description?: string | null;
   image?: string | null;
   match: string;
   confidence: number;
@@ -52,9 +58,32 @@ export interface BackendProduct {
 export interface SearchResponse {
   query: string;
   count: number;
+  total_count?: number | null;
+  page?: number;
+  page_size?: number;
+  has_more?: boolean;
+  query_intent?: string | null;
   results: BackendProduct[];
   is_sample_data: boolean;
   marketplaces_queried?: string[];
+  status_notice?: string | null;
+  duration_ms?: number | null;
+  cached?: boolean;
+  partial?: boolean;
+  pending_marketplaces?: string[];
+}
+
+export interface SearchMeta {
+  durationMs?: number | null;
+  cached?: boolean;
+  partial?: boolean;
+  pendingMarketplaces?: string[];
+  marketplacesQueried?: string[];
+  page?: number;
+  totalCount?: number | null;
+  hasMore?: boolean;
+  queryIntent?: string | null;
+  statusNotice?: string | null;
 }
 
 export interface PriceHistoryPoint {
@@ -156,6 +185,9 @@ export function mapBackendProductToUI(item: BackendProduct): Product {
     name: item.title,
     category: item.brand,
     variant: item.variant,
+    description: item.description,
+    productType: item.category,
+    isAccessory: item.is_accessory,
     image: getProductImage(item),
     price: item.best_price ?? 0,
     originalPrice: highestPrice,
@@ -171,14 +203,73 @@ export function mapBackendProductToUI(item: BackendProduct): Product {
   };
 }
 
-// Fetch products from FastAPI
-export async function fetchProducts(query: string = ""): Promise<Product[]> {
-  if (query.trim().length < 2) {
-    return [];
+const CLIENT_CACHE_TTL_MS = 180_000;
+const MAX_CLIENT_CACHE_ENTRIES = 30;
+
+interface CachedSearchEntry {
+  products: Product[];
+  meta: SearchMeta;
+  expiresAt: number;
+}
+
+const searchClientCache = new Map<string, CachedSearchEntry>();
+const inFlightSearches = new Map<string, Promise<Product[]>>();
+
+function normalizeSearchKey(query: string): string {
+  return query.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function getCachedSearch(key: string): CachedSearchEntry | null {
+  const entry = searchClientCache.get(key);
+  if (!entry) return null;
+  if (Date.now() >= entry.expiresAt) {
+    searchClientCache.delete(key);
+    return null;
+  }
+  return entry;
+}
+
+function setCachedSearch(key: string, products: Product[], meta: SearchMeta): void {
+  if (searchClientCache.has(key)) {
+    searchClientCache.delete(key);
+  }
+  searchClientCache.set(key, {
+    products,
+    meta,
+    expiresAt: Date.now() + CLIENT_CACHE_TTL_MS,
+  });
+  if (searchClientCache.size > MAX_CLIENT_CACHE_ENTRIES) {
+    const oldestKey = searchClientCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      searchClientCache.delete(oldestKey);
+    }
+  }
+}
+
+// Fetch paged search results from FastAPI
+export async function fetchProductsPage(
+  query: string = "",
+  page: number = 1,
+  pageSize: number = 12,
+  signal?: AbortSignal
+): Promise<{ products: Product[]; meta: SearchMeta }> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) {
+    return { products: [], meta: { page: 1, hasMore: false, totalCount: 0 } };
+  }
+
+  const key = `${normalizeSearchKey(trimmed)}:p${page}`;
+  const cached = getCachedSearch(key);
+  if (cached) {
+    return {
+      products: cached.products,
+      meta: { ...cached.meta, cached: true },
+    };
   }
 
   const response = await fetch(
-    `${API_BASE_URL}/api/search?q=${encodeURIComponent(query.trim())}`
+    `${API_BASE_URL}/api/search?q=${encodeURIComponent(trimmed)}&page=${page}&page_size=${pageSize}`,
+    { signal }
   );
 
   if (!response.ok) {
@@ -186,7 +277,200 @@ export async function fetchProducts(query: string = ""): Promise<Product[]> {
   }
 
   const data: SearchResponse = await response.json();
-  return data.results.map(mapBackendProductToUI);
+  const mapped = data.results.map(mapBackendProductToUI);
+  const meta: SearchMeta = {
+    durationMs: data.duration_ms,
+    cached: data.cached,
+    partial: data.partial,
+    pendingMarketplaces: data.pending_marketplaces,
+    marketplacesQueried: data.marketplaces_queried,
+    page: data.page ?? page,
+    totalCount: data.total_count ?? mapped.length,
+    hasMore: Boolean(data.has_more),
+    queryIntent: data.query_intent,
+    statusNotice: data.status_notice,
+  };
+
+  if (!data.partial) {
+    setCachedSearch(key, mapped, meta);
+  }
+  return { products: mapped, meta };
+}
+
+// Fetch products from FastAPI (with TTL cache, deduplication, and abort support)
+export async function fetchProducts(
+  query: string = "",
+  signal?: AbortSignal
+): Promise<Product[]> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) {
+    return [];
+  }
+
+  const key = `${normalizeSearchKey(trimmed)}:p1`;
+  const cached = getCachedSearch(key);
+  if (cached) {
+    return cached.products;
+  }
+
+  const existingInFlight = inFlightSearches.get(key);
+  if (existingInFlight && !signal) {
+    return existingInFlight;
+  }
+
+  const requestPromise = (async () => {
+    const res = await fetchProductsPage(trimmed, 1, 12, signal);
+    return res.products;
+  })();
+
+  if (!signal) {
+    inFlightSearches.set(key, requestPromise);
+  }
+
+  try {
+    return await requestPromise;
+  } finally {
+    if (!signal) {
+      inFlightSearches.delete(key);
+    }
+  }
+}
+
+export interface ProgressiveSearchCallbacks {
+  onStatus?: (pendingMarketplaces: string[]) => void;
+  onPartial?: (products: Product[], meta: SearchMeta) => void;
+  onComplete: (products: Product[], meta: SearchMeta) => void;
+}
+
+// Progressive SSE search with immediate cached/partial rendering and automatic fallback
+export async function searchProductsProgressive(
+  query: string,
+  callbacks: ProgressiveSearchCallbacks,
+  signal?: AbortSignal
+): Promise<void> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) {
+    callbacks.onComplete([], { cached: false, durationMs: 0 });
+    return;
+  }
+
+  const key = `${normalizeSearchKey(trimmed)}:p1`;
+  const cached = getCachedSearch(key);
+  if (cached) {
+    callbacks.onComplete(cached.products, {
+      ...cached.meta,
+      cached: true,
+      durationMs: 0,
+    });
+    return;
+  }
+
+  const start = performance.now();
+
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/search/stream?q=${encodeURIComponent(trimmed)}&page=1&page_size=12`,
+      {
+        signal,
+        headers: { Accept: "text/event-stream" },
+      }
+    );
+
+    if (!response.ok || !response.body) {
+      throw new Error("Stream unavailable");
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let completed = false;
+
+    const handleEventBlock = (block: string) => {
+      const lines = block.split("\n");
+      let eventType = "message";
+      const dataLines: string[] = [];
+
+      for (const line of lines) {
+        if (line.startsWith("event:")) {
+          eventType = line.slice(6).trim();
+        } else if (line.startsWith("data:")) {
+          dataLines.push(line.slice(5).trim());
+        }
+      }
+
+      if (dataLines.length === 0) return;
+      const parsed = JSON.parse(dataLines.join("\n"));
+
+      if (eventType === "status") {
+        callbacks.onStatus?.(parsed.pending_marketplaces || []);
+        return;
+      }
+
+      const data = parsed as SearchResponse;
+      const mapped = (data.results || []).map(mapBackendProductToUI);
+      const meta: SearchMeta = {
+        durationMs: data.duration_ms ?? Math.round(performance.now() - start),
+        cached: Boolean(data.cached),
+        partial: Boolean(data.partial),
+        pendingMarketplaces: data.pending_marketplaces || [],
+        marketplacesQueried: data.marketplaces_queried || [],
+        page: data.page ?? 1,
+        totalCount: data.total_count ?? mapped.length,
+        hasMore: Boolean(data.has_more),
+        queryIntent: data.query_intent,
+        statusNotice: data.status_notice,
+      };
+
+      if (eventType === "partial") {
+        callbacks.onPartial?.(mapped, meta);
+      } else if (eventType === "complete") {
+        completed = true;
+        if (!meta.partial) {
+          setCachedSearch(key, mapped, meta);
+        }
+        callbacks.onComplete(mapped, meta);
+      }
+    };
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+
+      let sepIndex = buffer.indexOf("\n\n");
+      while (sepIndex !== -1) {
+        const block = buffer.slice(0, sepIndex).trim();
+        buffer = buffer.slice(sepIndex + 2);
+        if (block) {
+          handleEventBlock(block);
+        }
+        sepIndex = buffer.indexOf("\n\n");
+      }
+    }
+
+    if (buffer.trim()) {
+      handleEventBlock(buffer.trim());
+    }
+
+    if (!completed && !signal?.aborted) {
+      const fallback = await fetchProducts(trimmed, signal);
+      callbacks.onComplete(fallback, {
+        durationMs: Math.round(performance.now() - start),
+        cached: false,
+      });
+    }
+  } catch (err) {
+    if (signal?.aborted || (err instanceof DOMException && err.name === "AbortError")) {
+      return;
+    }
+    const fallback = await fetchProducts(trimmed, signal);
+    if (!signal?.aborted) {
+      callbacks.onComplete(fallback, {
+        durationMs: Math.round(performance.now() - start),
+        cached: false,
+      });
+    }
+  }
 }
 
 // Fetch single product comparison details

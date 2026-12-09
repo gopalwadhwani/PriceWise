@@ -3,6 +3,7 @@ import logging
 from typing import Optional, Dict, Any
 from fastapi import FastAPI, Query, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 
 from .models import (
     SearchResponse,
@@ -13,6 +14,7 @@ from .models import (
 )
 from .search import (
     search_products,
+    stream_search_products,
     compare_product,
     get_product_price_history,
 )
@@ -91,17 +93,48 @@ def get_marketplace_status():
     tags=["Search & Comparison"],
 )
 def search(
-    q: str = Query(..., min_length=2, max_length=100, description="Product query (e.g. 'iPhone 16 128GB')")
+    q: str = Query(..., min_length=2, max_length=100, description="Product query (e.g. 'iPhone 16 128GB')"),
+    page: int = Query(1, ge=1, le=5, description="Result page number"),
+    page_size: int = Query(12, ge=4, le=40, description="Results per page"),
 ):
     """
     Search for a product by name or specifications. Matches across Flipkart, Amazon,
     and verified catalog, performing spec verification and calculating comparable prices.
     """
     try:
-        return search_products(q)
+        safe_page = page if isinstance(page, int) else 1
+        safe_size = page_size if isinstance(page_size, int) else 12
+        return search_products(q, page=safe_page, page_size=safe_size)
     except Exception as e:
         logger.error(f"Error executing search query '{q}': {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Search processing failed")
+
+
+@app.get(
+    "/api/search/stream",
+    summary="Stream Product Search Results Progressively",
+    tags=["Search & Comparison"],
+)
+async def search_stream(
+    q: str = Query(..., min_length=2, max_length=100, description="Product query (e.g. 'iPhone 16 128GB')"),
+    page: int = Query(1, ge=1, le=5, description="Result page number"),
+    page_size: int = Query(12, ge=4, le=40, description="Results per page"),
+):
+    """
+    Progressive Server-Sent Events (SSE) search endpoint. Returns fast cached/catalog
+    matches immediately, then streams live marketplace results as each source responds.
+    """
+    safe_page = page if isinstance(page, int) else 1
+    safe_size = page_size if isinstance(page_size, int) else 12
+    return StreamingResponse(
+        stream_search_products(q, page=safe_page, page_size=safe_size),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 @app.get(

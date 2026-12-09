@@ -1,6 +1,9 @@
 
 import json
 import logging
+import os
+import threading
+import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -21,28 +24,42 @@ class StorageService:
         self.firestore_client = None
         self.is_firestore_active = False
         self.local_db_path = Path(__file__).resolve().parent.parent / "local_db.json"
+        self._lock = threading.RLock()
+        self._file_lock = threading.Lock()
         self._memory_products: Dict[str, Dict[str, Any]] = {}
         self._memory_history: Dict[str, List[Dict[str, Any]]] = {}
         self._memory_wishlist: List[Dict[str, Any]] = []
         self._memory_alerts: List[Dict[str, Any]] = []
+        self._firestore_products_loaded_at: float = 0.0
+        self._firestore_cache_ttl: float = 300.0
+        self._firestore_backoff_until: float = 0.0
 
+        self._init_local_db()
         self._init_firestore()
-        if not self.is_firestore_active:
-            self._init_local_db()
 
     def _init_firestore(self):
         """Attempt to initialize Google Cloud Firestore."""
         cred_path = settings.FIREBASE_CREDENTIALS_PATH
-        if not cred_path or not Path(cred_path).exists():
-            logger.info("Firestore credentials not specified or file not found. Using local store.")
+        if not cred_path:
+            logger.info("Firestore credentials not specified. Using local store.")
             return
+
+        resolved_path = Path(cred_path)
+        if not resolved_path.exists():
+            # Also try relative to backend/ directory when launched from workspace root
+            backend_relative = Path(__file__).resolve().parent.parent.parent / cred_path
+            if backend_relative.exists():
+                resolved_path = backend_relative
+            else:
+                logger.info("Firestore credentials file not found. Using local store.")
+                return
 
         try:
             import firebase_admin
             from firebase_admin import credentials, firestore
 
             if not firebase_admin._apps:
-                cred = credentials.Certificate(cred_path)
+                cred = credentials.Certificate(str(resolved_path))
                 firebase_admin.initialize_app(cred, {
                     "projectId": settings.FIREBASE_PROJECT_ID
                 })
@@ -121,16 +138,27 @@ class StorageService:
         self._save_local_file()
 
     def _save_local_file(self):
-        try:
-            with open(self.local_db_path, "w", encoding="utf-8") as f:
-                json.dump({
-                    "products": self._memory_products,
-                    "history": self._memory_history,
-                    "wishlist": self._memory_wishlist,
-                    "alerts": self._memory_alerts,
-                }, f, indent=2)
-        except Exception as e:
-            logger.error(f"Error persisting local_db.json: {e}")
+        tmp_path = self.local_db_path.with_suffix(".tmp")
+        with self._file_lock:
+            try:
+                with self._lock:
+                    payload = {
+                        "products": dict(self._memory_products),
+                        "history": dict(self._memory_history),
+                        "wishlist": list(self._memory_wishlist),
+                        "alerts": list(self._memory_alerts),
+                    }
+                with open(tmp_path, "w", encoding="utf-8") as f:
+                    json.dump(payload, f, indent=2)
+                os.replace(tmp_path, self.local_db_path)
+            except Exception as e:
+                logger.error(f"Error persisting local_db.json: {e}")
+            finally:
+                if tmp_path.exists():
+                    try:
+                        tmp_path.unlink()
+                    except OSError:
+                        pass
 
     def get_status(self) -> Dict[str, Any]:
         if self.is_firestore_active:
@@ -149,39 +177,103 @@ class StorageService:
 
     def get_all_products(self) -> List[Dict[str, Any]]:
         if self.is_firestore_active:
-            try:
-                docs = self.firestore_client.collection("products").stream()
-                return [doc.to_dict() for doc in docs]
-            except Exception as e:
-                logger.error(f"Firestore get_all_products error: {e}")
+            now = time.monotonic()
+            with self._lock:
+                cache_valid = (
+                    (now < self._firestore_backoff_until)
+                    or (
+                        bool(self._memory_products)
+                        and (now - self._firestore_products_loaded_at) < self._firestore_cache_ttl
+                    )
+                )
+                if cache_valid:
+                    return list(self._memory_products.values())
 
-        return list(self._memory_products.values())
+            try:
+                docs = self.firestore_client.collection("products").stream(timeout=2.5, retry=None)
+                loaded: Dict[str, Dict[str, Any]] = {}
+                for doc in docs:
+                    item = doc.to_dict()
+                    if item and item.get("id"):
+                        loaded[item["id"]] = item
+                with self._lock:
+                    if loaded:
+                        self._memory_products.update(loaded)
+                    self._firestore_products_loaded_at = time.monotonic()
+                    return list(self._memory_products.values())
+            except Exception as e:
+                logger.warning(f"Firestore get_all_products unavailable, using local store: {e}")
+                with self._lock:
+                    self._firestore_backoff_until = time.monotonic() + 300.0
+                    self._firestore_products_loaded_at = time.monotonic()
+
+        with self._lock:
+            return list(self._memory_products.values())
 
     def get_product(self, product_id: str) -> Optional[Dict[str, Any]]:
-        if self.is_firestore_active:
-            try:
-                doc = self.firestore_client.collection("products").document(product_id).get()
-                if doc.exists:
-                    return doc.to_dict()
-            except Exception as e:
-                logger.error(f"Firestore get_product error: {e}")
+        with self._lock:
+            cached = self._memory_products.get(product_id)
+        if cached is not None:
+            return cached
 
-        return self._memory_products.get(product_id)
+        if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+            try:
+                doc = self.firestore_client.collection("products").document(product_id).get(timeout=2.5, retry=None)
+                if doc.exists:
+                    data = doc.to_dict()
+                    if data:
+                        with self._lock:
+                            self._memory_products[product_id] = data
+                    return data
+            except Exception as e:
+                logger.warning(f"Firestore get_product error: {e}")
+                with self._lock:
+                    self._firestore_backoff_until = time.monotonic() + 300.0
+
+        return None
 
     def save_product(self, product: Dict[str, Any]):
-        product_id = product["id"]
-        product["updated_at"] = datetime.now(timezone.utc).isoformat()
+        self.save_products_batch([product], background_persist=False)
 
-        if self.is_firestore_active:
-            try:
-                self.firestore_client.collection("products").document(product_id).set(
-                    product, merge=True
-                )
-            except Exception as e:
-                logger.error(f"Firestore save_product error: {e}")
+    def save_products_batch(self, products: List[Dict[str, Any]], background_persist: bool = True):
+        """Persist multiple products in a single disk/Firestore batch without stalling search."""
+        if not products:
+            return
 
-        self._memory_products[product_id] = product
-        self._save_local_file()
+        now_iso = datetime.now(timezone.utc).isoformat()
+        prepared: List[Dict[str, Any]] = []
+        with self._lock:
+            for prod in products:
+                pid = prod.get("id")
+                if not pid:
+                    continue
+                item = dict(prod)
+                item["updated_at"] = now_iso
+                self._memory_products[pid] = item
+                prepared.append(item)
+
+        if not prepared:
+            return
+
+        def _flush():
+            if self.is_firestore_active and self.firestore_client is not None:
+                try:
+                    # Firestore batch writes support up to 500 operations per batch
+                    for idx in range(0, len(prepared), 450):
+                        batch = self.firestore_client.batch()
+                        for item in prepared[idx:idx + 450]:
+                            doc_ref = self.firestore_client.collection("products").document(item["id"])
+                            batch.set(doc_ref, item, merge=True)
+                        batch.commit()
+                except Exception as e:
+                    logger.error(f"Firestore save_products_batch error: {e}")
+            else:
+                self._save_local_file()
+
+        if background_persist:
+            threading.Thread(target=_flush, daemon=True).start()
+        else:
+            _flush()
 
     def record_price_history(
         self,
@@ -238,18 +330,20 @@ class StorageService:
         self._save_local_file()
 
     def get_price_history(self, product_id: str) -> List[Dict[str, Any]]:
-        if self.is_firestore_active:
+        if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
             try:
                 history_ref = (
                     self.firestore_client.collection("products")
                     .document(product_id)
                     .collection("history")
                     .order_by("timestamp")
-                    .stream()
+                    .stream(timeout=2.5, retry=None)
                 )
                 return [h.to_dict() for h in history_ref]
             except Exception as e:
-                logger.error(f"Firestore get_price_history error: {e}")
+                logger.warning(f"Firestore get_price_history error: {e}")
+                with self._lock:
+                    self._firestore_backoff_until = time.monotonic() + 300.0
 
         return self._memory_history.get(product_id, [])
 

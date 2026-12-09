@@ -36,6 +36,9 @@ class ProductItem(BaseModel):
     brand: str
     model: str
     variant: str
+    category: Optional[str] = None
+    is_accessory: bool = False
+    description: Optional[str] = None
     image: Optional[str] = None
     match: str = "exact"  # "exact", "possible", "not_a_match"
     confidence: float = 1.0
@@ -51,9 +54,19 @@ class ProductItem(BaseModel):
 class SearchResponse(BaseModel):
     query: str
     count: int
+    total_count: Optional[int] = None
+    page: int = 1
+    page_size: int = 12
+    has_more: bool = False
+    query_intent: Optional[str] = None
     results: List[ProductItem]
     is_sample_data: bool = False
     marketplaces_queried: List[str] = Field(default_factory=list)
+    status_notice: Optional[str] = None
+    duration_ms: Optional[float] = None
+    cached: bool = False
+    partial: bool = False
+    pending_marketplaces: List[str] = Field(default_factory=list)
 
 
 class PriceHistoryPoint(BaseModel):
