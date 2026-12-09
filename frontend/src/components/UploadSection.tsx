@@ -1,6 +1,6 @@
 import { ImagePlus, Link2, UploadCloud, LoaderCircle, CheckCircle2, AlertCircle } from "lucide-react";
 import { useRef, useState } from "react";
-import { searchByUrl, searchByImage, type Product } from "../data/products";
+import { searchByUrl, searchByImage, mapBackendProductToUI, type Product } from "../data/products";
 
 interface UploadSectionProps {
   onImageResults?: (products: Product[], keywords: string) => void;
@@ -57,27 +57,7 @@ export default function UploadSection({
       setUrlStatus({ message: "Connecting to PriceWise URL extractor..." });
 
       const res = await searchByUrl(url.trim());
-      const results = (res.search_result?.results || []).map((item) => {
-        const availablePrices = item.offers
-          .filter((offer) => offer.comparable && offer.total_estimate !== null)
-          .map((offer) => offer.total_estimate as number);
-        const highestPrice = Math.max(item.best_price ?? 0, ...availablePrices);
-
-        return {
-          id: item.id,
-          name: item.title,
-          category: item.brand,
-          variant: item.variant,
-          image: item.image || "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop",
-          price: item.best_price ?? 0,
-          originalPrice: highestPrice,
-          platform: item.best_marketplace ?? "Price unavailable",
-          discount: highestPrice > 0 && item.best_price !== null
-            ? Math.round(((highestPrice - item.best_price) / highestPrice) * 100)
-            : 0,
-          is_sample_data: item.is_sample_data,
-        };
-      });
+      const results = (res.search_result?.results || []).map(mapBackendProductToUI);
 
       setUrlStatus({
         message: `Identified ${res.detected_marketplace ?? "Store"} product ("${res.extracted_query}"). Found ${results.length} offers.`,

@@ -1,8 +1,10 @@
 import logging
 import smtplib
+import threading
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from typing import Dict, Any, Optional
+
+from ..config import settings
 
 logger = logging.getLogger("pricewise.email_notifier")
 
@@ -12,6 +14,9 @@ class EmailNotifierService:
     Email notification dispatcher for price drop alerts.
     Dispatches via standard SMTP if configured, or logs clearly to backend console in dev mode.
     """
+
+    def is_smtp_configured(self) -> bool:
+        return bool(settings.SMTP_HOST and settings.SMTP_USER and settings.SMTP_PASSWORD)
 
     def send_confirmation(self, email: str, product_title: str, current_price: float):
         subject = f"Price Alert Activated: {product_title}"
@@ -50,7 +55,29 @@ class EmailNotifierService:
         self._dispatch(email, subject, body)
 
     def _dispatch(self, to_email: str, subject: str, body: str):
-        # Console output for development/demo transparency
+        if self.is_smtp_configured():
+            from_addr = settings.SMTP_FROM_EMAIL or settings.SMTP_USER
+            msg = MIMEMultipart()
+            msg["From"] = from_addr
+            msg["To"] = to_email
+            msg["Subject"] = subject
+            msg.attach(MIMEText(body, "plain", "utf-8"))
+
+            def _send_smtp():
+                try:
+                    with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=8.0) as server:
+                        if settings.SMTP_USE_TLS:
+                            server.starttls()
+                        server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                        server.send_message(msg)
+                    logger.info(f"SMTP price alert email sent to {to_email}")
+                except Exception as exc:
+                    logger.warning(f"SMTP dispatch failed for {to_email}: {exc}")
+
+            threading.Thread(target=_send_smtp, daemon=True).start()
+            return
+
+        # Console output fallback when SMTP credentials are not configured
         print(f"\n================ [EMAIL DISPATCH] ================")
         print(f"TO: {to_email}")
         print(f"SUBJECT: {subject}")

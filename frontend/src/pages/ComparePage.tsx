@@ -12,11 +12,12 @@ import {
   History,
   ShieldCheck,
 } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   formatINR,
   fetchProductComparison,
   fetchPriceHistory,
+  getProductImage,
   type Product,
   type BackendProduct,
   type ProductHistoryResponse,
@@ -53,7 +54,9 @@ function formatTimestamp(isoString?: string): string {
 
 export default function ComparePage() {
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const product = location.state?.product as Product | undefined;
+  const productId = product?.id || searchParams.get("id") || "";
 
   const [comparison, setComparison] = useState<BackendProduct | null>(null);
   const [historyData, setHistoryData] = useState<ProductHistoryResponse | null>(null);
@@ -62,7 +65,7 @@ export default function ComparePage() {
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
 
   useEffect(() => {
-    if (!product?.id) {
+    if (!productId) {
       setLoading(false);
       return;
     }
@@ -75,7 +78,7 @@ export default function ComparePage() {
         setError("");
 
         const [compData, hist] = await Promise.all([
-          fetchProductComparison(product!.id).catch((err) => {
+          fetchProductComparison(productId).catch((err) => {
             // If backend comparison lookup is not found (e.g. fresh live search item not in DB),
             // fallback gracefully to the full item details already passed via route state!
             if (product?.rawItem) {
@@ -83,7 +86,7 @@ export default function ComparePage() {
             }
             throw err;
           }),
-          fetchPriceHistory(product!.id).catch(() => null),
+          fetchPriceHistory(productId).catch(() => null),
         ]);
 
         if (!cancelled) {
@@ -110,9 +113,9 @@ export default function ComparePage() {
     return () => {
       cancelled = true;
     };
-  }, [product?.id]);
+  }, [productId, product?.rawItem]);
 
-  if (!product) {
+  if (!productId) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
         <h1 className="text-2xl font-bold text-slate-900">
@@ -148,7 +151,10 @@ export default function ComparePage() {
     (offer) => offer.total_estimate === lowestPrice
   );
 
-  const displayImage = comparison?.image || product.image;
+  const displayImage =
+    comparison?.image ||
+    product?.image ||
+    (comparison ? getProductImage(comparison) : "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop");
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -190,7 +196,7 @@ export default function ComparePage() {
           <div className="flex h-72 items-center justify-center rounded-2xl bg-slate-50 p-6">
             <img
               src={displayImage}
-              alt={product.name}
+              alt={comparison?.title ?? product?.name ?? "Product"}
               className="h-full w-full object-contain"
             />
           </div>
@@ -198,10 +204,10 @@ export default function ComparePage() {
           <div className="flex flex-col justify-center">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold capitalize text-blue-600">
-                {comparison?.brand ?? product.category}
+                {comparison?.brand ?? product?.category ?? "Marketplace"}
               </span>
 
-              {(comparison?.is_accessory ?? product.isAccessory) && (
+              {(comparison?.is_accessory ?? product?.isAccessory) && (
                 <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 border border-amber-200">
                   Accessory
                 </span>
@@ -220,7 +226,7 @@ export default function ComparePage() {
             </div>
 
             <h2 className="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl">
-              {comparison?.title ?? product.name}
+              {comparison?.title ?? product?.name ?? "Loading product details..."}
             </h2>
 
             {comparison?.variant && (
@@ -229,9 +235,9 @@ export default function ComparePage() {
               </p>
             )}
 
-            {(comparison?.description ?? product.description) && (
+            {(comparison?.description ?? product?.description) && (
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {comparison?.description ?? product.description}
+                {comparison?.description ?? product?.description}
               </p>
             )}
 

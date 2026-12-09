@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bell, X, CheckCircle2, LoaderCircle } from "lucide-react";
-import { formatINR } from "../data/products";
+import { API_BASE_URL, formatINR } from "../data/products";
 
 interface PriceAlertModalProps {
   isOpen: boolean;
@@ -34,7 +34,7 @@ export default function PriceAlertModal({
       setLoading(true);
       setStatus(null);
 
-      const res = await fetch("http://127.0.0.1:8000/api/alerts", {
+      const res = await fetch(`${API_BASE_URL}/api/alerts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

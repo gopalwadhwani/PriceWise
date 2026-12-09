@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { formatINR, type Product } from "../data/products";
+import { API_BASE_URL, formatINR, type Product } from "../data/products";
 
 interface WishlistDrawerProps {
   isOpen: boolean;
@@ -33,12 +33,16 @@ export default function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps)
     setItems(updated);
     localStorage.setItem("pricewise_wishlist", JSON.stringify(updated));
     window.dispatchEvent(new Event("wishlist-updated"));
-    fetch(`http://127.0.0.1:8000/api/wishlist/${id}`, { method: "DELETE" }).catch(() => {});
+    fetch(`${API_BASE_URL}/api/wishlist/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }).catch(() => {});
   };
 
   const handleOpenCompare = (product: Product) => {
     onClose();
-    navigate("/compare", { state: { product } });
+    navigate(`/compare?id=${encodeURIComponent(product.id)}`, {
+      state: { product },
+    });
   };
 
   if (!isOpen) return null;

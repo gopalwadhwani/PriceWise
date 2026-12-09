@@ -17,6 +17,7 @@ from .search import (
     stream_search_products,
     compare_product,
     get_product_price_history,
+    check_all_price_alerts,
 )
 from .services.flipkart import flipkart_service
 from .services.amazon import amazon_service
@@ -324,3 +325,21 @@ async def subscribe_price_alert(request: Request):
         "message": f"Alert set! We will notify {email} when the price drops.",
         "alert": saved,
     }
+
+
+@app.get(
+    "/api/alerts",
+    summary="List Active Price Alerts",
+    tags=["Price Alerts"],
+)
+def list_price_alerts():
+    return {"alerts": storage_service.get_alerts()}
+
+
+@app.post(
+    "/api/alerts/check",
+    summary="Evaluate Active Price Alerts",
+    tags=["Price Alerts"],
+)
+def run_price_alerts_check():
+    return check_all_price_alerts()

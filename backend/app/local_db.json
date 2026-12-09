@@ -207,7 +207,7 @@
           "shipping": 0,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-09T04:35:49.141658+00:00"
+          "checked_at": "2026-12-09T04:44:30.370591+00:00"
         },
         {
           "marketplace": "QuickKart",
@@ -215,7 +215,7 @@
           "shipping": 99,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-09T01:35:49.141695+00:00"
+          "checked_at": "2026-12-09T01:44:30.370622+00:00"
         },
         {
           "marketplace": "ValueBazaar",
@@ -223,7 +223,7 @@
           "shipping": null,
           "in_stock": false,
           "url": "#",
-          "checked_at": "2026-12-05T22:35:49.141703+00:00"
+          "checked_at": "2026-12-05T22:44:30.370629+00:00"
         }
       ]
     },
@@ -240,7 +240,7 @@
           "shipping": 0,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-09T03:35:49.141708+00:00"
+          "checked_at": "2026-12-09T03:44:30.370635+00:00"
         },
         {
           "marketplace": "QuickKart",
@@ -248,7 +248,7 @@
           "shipping": null,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-09T00:35:49.141713+00:00"
+          "checked_at": "2026-12-09T00:44:30.370639+00:00"
         }
       ]
     },
@@ -265,7 +265,7 @@
           "shipping": 49,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-09T05:35:49.141717+00:00"
+          "checked_at": "2026-12-09T05:44:30.370643+00:00"
         },
         {
           "marketplace": "ValueBazaar",
@@ -273,7 +273,7 @@
           "shipping": 0,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-09T02:35:49.141725+00:00"
+          "checked_at": "2026-12-09T02:44:30.370646+00:00"
         }
       ]
     },
@@ -290,7 +290,7 @@
           "shipping": 0,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-08T22:35:49.141729+00:00"
+          "checked_at": "2026-12-08T22:44:30.370650+00:00"
         },
         {
           "marketplace": "MegaMart",
@@ -298,7 +298,7 @@
           "shipping": 0,
           "in_stock": true,
           "url": "#",
-          "checked_at": "2026-12-08T21:35:49.141734+00:00"
+          "checked_at": "2026-12-08T21:44:30.370653+00:00"
         }
       ]
     },
@@ -1732,6 +1732,13 @@
       },
       {
         "timestamp": "2026-12-08T07:47:38.022504+00:00",
+        "marketplace": "QuickKart",
+        "price": 18499.0,
+        "shipping": 99.0,
+        "total": 18598.0
+      },
+      {
+        "timestamp": "2026-12-09T06:44:31.832107+00:00",
         "marketplace": "QuickKart",
         "price": 18499.0,
         "shipping": 99.0,

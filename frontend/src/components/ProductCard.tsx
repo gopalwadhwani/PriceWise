@@ -1,7 +1,7 @@
 import { ArrowUpRight, Heart } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatINR, type Product } from "../data/products";
+import { API_BASE_URL, formatINR, type Product } from "../data/products";
 
 interface ProductCardProps {
   product: Product;
@@ -34,12 +34,14 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
         updated = saved.filter((item: any) => item.id !== product.id);
         setIsSaved(false);
         // Sync to backend DB asynchronously
-        fetch(`http://127.0.0.1:8000/api/wishlist/${product.id}`, { method: "DELETE" }).catch(() => {});
+        fetch(`${API_BASE_URL}/api/wishlist/${encodeURIComponent(product.id)}`, {
+          method: "DELETE",
+        }).catch(() => {});
       } else {
         updated = [...saved, product];
         setIsSaved(true);
         // Sync to backend DB asynchronously
-        fetch("http://127.0.0.1:8000/api/wishlist", {
+        fetch(`${API_BASE_URL}/api/wishlist`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(product),
@@ -53,7 +55,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
   };
 
   const handleCompare = () => {
-    navigate("/compare", {
+    navigate(`/compare?id=${encodeURIComponent(product.id)}`, {
       state: { product },
     });
   };

@@ -23,6 +23,7 @@ from .services.product_classifier import (
 )
 from .services.price_comparison import compare_offers
 from .services.storage import storage_service
+from .services.email_notifier import email_notifier
 from .services.search_cache import (
     adapter_result_cache,
     marketplace_circuit_breaker,
@@ -630,6 +631,13 @@ def compare_product(product_id: str) -> Optional[Dict[str, Any]]:
             price=best_off["price"],
             shipping=best_off["shipping"],
         )
+        trigger_price_drop_alerts(
+            product_id=product["id"],
+            product_title=product["title"],
+            current_best_price=float(comp_result["best_price"]),
+            store_name=comp_result["best_marketplace"],
+            product_url=best_off.get("url", "#"),
+        )
 
     prod_specs = extract_specs(f"{product.get('title', '')} {product.get('variant', '')}")
     resolved_brand, prod_class, verified_desc = _resolve_verified_metadata(
@@ -675,3 +683,61 @@ def get_product_price_history(product_id: str) -> Dict[str, Any]:
         "highest_recorded": max(prices) if prices else None,
         "current_lowest": min(prices) if prices else None,
     }
+
+
+def trigger_price_drop_alerts(
+    product_id: str,
+    product_title: str,
+    current_best_price: float,
+    store_name: str,
+    product_url: str,
+) -> int:
+    """
+    Evaluate active alerts for a product and dispatch price-drop notifications
+    whenever current_best_price drops strictly below initial_price (without repeating
+    for the exact same notified price). Returns count of notifications sent.
+    """
+    alerts = storage_service.get_alerts(product_id=product_id)
+    triggered = 0
+    for alert in alerts:
+        initial_price = float(alert.get("initial_price") or 0.0)
+        last_notified = alert.get("last_notified_price")
+        email = alert.get("email", "")
+        if not email or initial_price <= 0:
+            continue
+        baseline = float(last_notified) if last_notified is not None else initial_price
+        if current_best_price < baseline:
+            email_notifier.send_price_drop_alert(
+                email=email,
+                product_title=product_title,
+                old_price=baseline,
+                new_price=current_best_price,
+                store_name=store_name,
+                product_url=product_url,
+            )
+            storage_service.mark_alert_notified(product_id, email, current_best_price)
+            triggered += 1
+    return triggered
+
+
+def check_all_price_alerts() -> Dict[str, Any]:
+    """Check all active price alerts against latest known comparison prices."""
+    all_alerts = storage_service.get_alerts()
+    checked = 0
+    triggered = 0
+    seen_products = set()
+    for alert in all_alerts:
+        pid = alert.get("product_id")
+        if not pid or pid in seen_products or not alert.get("active", True):
+            continue
+        seen_products.add(pid)
+        checked += 1
+        comp = compare_product(pid)
+        if comp and comp.get("best_price") is not None:
+            # compare_product already triggers matching alerts; count updates
+            pass
+    # Count alerts that now have last_notified_price recorded
+    for alert in storage_service.get_alerts():
+        if alert.get("last_notified_price") is not None:
+            triggered += 1
+    return {"checked_products": checked, "triggered_alerts": triggered}

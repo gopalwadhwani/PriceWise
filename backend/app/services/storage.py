@@ -31,6 +31,8 @@ class StorageService:
         self._memory_wishlist: List[Dict[str, Any]] = []
         self._memory_alerts: List[Dict[str, Any]] = []
         self._firestore_products_loaded_at: float = 0.0
+        self._firestore_wishlist_loaded_at: float = 0.0
+        self._firestore_alerts_loaded_at: float = 0.0
         self._firestore_cache_ttl: float = 300.0
         self._firestore_backoff_until: float = 0.0
 
@@ -347,43 +349,149 @@ class StorageService:
 
         return self._memory_history.get(product_id, [])
 
+    def _alert_doc_id(self, product_id: str, email: str) -> str:
+        raw = f"{product_id}__{email}".lower()
+        return "".join(ch if ch.isalnum() or ch in ("_", "-", ".") else "_" for ch in raw)[:180]
+
     def get_wishlist(self) -> List[Dict[str, Any]]:
-        return list(self._memory_wishlist)
+        if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+            now = time.monotonic()
+            if (now - self._firestore_wishlist_loaded_at) >= self._firestore_cache_ttl:
+                try:
+                    docs = self.firestore_client.collection("wishlist").stream(timeout=2.5, retry=None)
+                    loaded = [doc.to_dict() for doc in docs if doc.to_dict() and doc.to_dict().get("id")]
+                    with self._lock:
+                        if loaded:
+                            self._memory_wishlist = loaded
+                        self._firestore_wishlist_loaded_at = time.monotonic()
+                except Exception as e:
+                    logger.warning(f"Firestore get_wishlist error: {e}")
+                    with self._lock:
+                        self._firestore_backoff_until = time.monotonic() + 300.0
+
+        with self._lock:
+            return list(self._memory_wishlist)
 
     def add_to_wishlist(self, item: Dict[str, Any]) -> List[Dict[str, Any]]:
         prod_id = item.get("id")
-        # Check if already in wishlist
-        if not any(w.get("id") == prod_id for w in self._memory_wishlist):
-            item["saved_at"] = datetime.now(timezone.utc).isoformat()
-            self._memory_wishlist.append(item)
+        if not prod_id:
+            return self.get_wishlist()
+
+        added_item: Optional[Dict[str, Any]] = None
+        with self._lock:
+            if not any(w.get("id") == prod_id for w in self._memory_wishlist):
+                added_item = dict(item)
+                added_item["saved_at"] = datetime.now(timezone.utc).isoformat()
+                self._memory_wishlist.append(added_item)
+                self._firestore_wishlist_loaded_at = time.monotonic()
+            snapshot = list(self._memory_wishlist)
+
+        if added_item is not None:
+            if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+                def _persist_fs():
+                    try:
+                        self.firestore_client.collection("wishlist").document(str(prod_id)).set(
+                            added_item, merge=True
+                        )
+                    except Exception as e:
+                        logger.warning(f"Firestore add_to_wishlist error: {e}")
+                threading.Thread(target=_persist_fs, daemon=True).start()
             self._save_local_file()
-        return self._memory_wishlist
+
+        return snapshot
 
     def remove_from_wishlist(self, product_id: str) -> List[Dict[str, Any]]:
-        self._memory_wishlist = [w for w in self._memory_wishlist if w.get("id") != product_id]
+        with self._lock:
+            self._memory_wishlist = [w for w in self._memory_wishlist if w.get("id") != product_id]
+            snapshot = list(self._memory_wishlist)
+
+        if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+            def _delete_fs():
+                try:
+                    self.firestore_client.collection("wishlist").document(str(product_id)).delete()
+                except Exception as e:
+                    logger.warning(f"Firestore remove_from_wishlist error: {e}")
+            threading.Thread(target=_delete_fs, daemon=True).start()
+
         self._save_local_file()
-        return self._memory_wishlist
+        return snapshot
 
     def save_alert(self, alert_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Save a user price drop alert."""
-        alert_data["created_at"] = datetime.now(timezone.utc).isoformat()
-        alert_data["active"] = True
+        """Save a user price drop alert (persists to Firestore + local fallback)."""
+        payload = dict(alert_data)
+        payload["created_at"] = datetime.now(timezone.utc).isoformat()
+        payload["active"] = True
+        doc_id = self._alert_doc_id(str(payload.get("product_id", "")), str(payload.get("email", "")))
 
-        # Avoid exact duplicate email + product_id
-        for a in self._memory_alerts:
-            if a.get("email") == alert_data.get("email") and a.get("product_id") == alert_data.get("product_id"):
-                a.update(alert_data)
-                self._save_local_file()
-                return a
+        saved_record: Dict[str, Any] = payload
+        with self._lock:
+            updated_existing = False
+            for a in self._memory_alerts:
+                if a.get("email") == payload.get("email") and a.get("product_id") == payload.get("product_id"):
+                    a.update(payload)
+                    saved_record = dict(a)
+                    updated_existing = True
+                    break
+            if not updated_existing:
+                self._memory_alerts.append(payload)
+            self._firestore_alerts_loaded_at = time.monotonic()
 
-        self._memory_alerts.append(alert_data)
+        if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+            def _persist_alert():
+                try:
+                    self.firestore_client.collection("alerts").document(doc_id).set(saved_record, merge=True)
+                except Exception as e:
+                    logger.warning(f"Firestore save_alert error: {e}")
+            threading.Thread(target=_persist_alert, daemon=True).start()
+
         self._save_local_file()
-        return alert_data
+        return saved_record
 
     def get_alerts(self, product_id: Optional[str] = None) -> List[Dict[str, Any]]:
-        if product_id:
-            return [a for a in self._memory_alerts if a.get("product_id") == product_id and a.get("active", True)]
-        return list(self._memory_alerts)
+        if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+            now = time.monotonic()
+            if (now - self._firestore_alerts_loaded_at) >= self._firestore_cache_ttl:
+                try:
+                    docs = self.firestore_client.collection("alerts").stream(timeout=2.5, retry=None)
+                    loaded = [doc.to_dict() for doc in docs if doc.to_dict() and doc.to_dict().get("product_id")]
+                    with self._lock:
+                        if loaded:
+                            self._memory_alerts = loaded
+                        self._firestore_alerts_loaded_at = time.monotonic()
+                except Exception as e:
+                    logger.warning(f"Firestore get_alerts error: {e}")
+                    with self._lock:
+                        self._firestore_backoff_until = time.monotonic() + 300.0
+
+        with self._lock:
+            if product_id:
+                return [
+                    a for a in self._memory_alerts
+                    if a.get("product_id") == product_id and a.get("active", True)
+                ]
+            return list(self._memory_alerts)
+
+    def mark_alert_notified(self, product_id: str, email: str, notified_price: float) -> None:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        updated_record: Optional[Dict[str, Any]] = None
+        with self._lock:
+            for a in self._memory_alerts:
+                if a.get("product_id") == product_id and a.get("email") == email:
+                    a["last_notified_price"] = notified_price
+                    a["last_notified_at"] = now_iso
+                    updated_record = dict(a)
+                    break
+
+        if updated_record is not None:
+            if self.is_firestore_active and time.monotonic() >= self._firestore_backoff_until:
+                doc_id = self._alert_doc_id(product_id, email)
+                def _persist():
+                    try:
+                        self.firestore_client.collection("alerts").document(doc_id).set(updated_record, merge=True)
+                    except Exception as e:
+                        logger.warning(f"Firestore mark_alert_notified error: {e}")
+                threading.Thread(target=_persist, daemon=True).start()
+            self._save_local_file()
 
 
 storage_service = StorageService()
